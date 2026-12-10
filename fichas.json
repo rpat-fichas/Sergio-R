@@ -1,4 +1,15 @@
 {
   "cliente": "Sergio R",
-  "fichas": []
+  "fichas": [
+    {
+      "carpeta": "Fiso-Patrimonial",
+      "tema": "Fideicomiso patrimonial",
+      "lugar": "Guadalajara",
+      "etiqueta": "Fideicomiso patrimonial · Guadalajara",
+      "titulo": "Fideicomiso patrimonial: comparativa de cotizaciones fiduciarias",
+      "descripcion": "Banregio y Actinver lado a lado: honorarios, costo proyectado a 3 años, condiciones, vencimientos y puntos a confirmar.",
+      "fecha": "2026-12-10",
+      "estatus": "En evaluación"
+    }
+  ]
 }
