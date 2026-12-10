@@ -69,7 +69,7 @@
             <!-- La lista se genera sola a partir de fichas.json. Filtros por tema, estatus y lugar. -->
             <label class="idx-search">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#5a6275" stroke-width="2.4" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-                <input type="search" id="idx-q" placeholder="Buscar por título, tema, lugar o palabra clave…" aria-label="Buscar fichas">
+                <input type="search" id="idx-q" placeholder="Buscar por título, tema, lugar, banco o palabra clave…" aria-label="Buscar fichas">
             </label>
 
             <div class="idx-layout" id="idx-layout">
@@ -204,7 +204,7 @@
                         if (sel[g].length && sel[g].indexOf(fi[g]) === -1) return false;
                     }
                     if (!t) return true;
-                    return norm([fi.titulo, fi.descripcion, fi.tema, fi.lugar, fi.estatus, fi.etiqueta].join(' ')).indexOf(t) !== -1;
+                    return norm([fi.titulo, fi.descripcion, fi.tema, fi.lugar, fi.estatus, fi.etiqueta, (fi.palabras || []).join(' ')].join(' ')).indexOf(t) !== -1;
                 });
                 var o = orden.value;
                 res.sort(function (a, b) {

@@ -9,7 +9,27 @@
       "titulo": "Fideicomiso patrimonial: comparativa de cotizaciones fiduciarias",
       "descripcion": "Banregio y Actinver lado a lado: honorarios, costo proyectado a 3 años, condiciones, vencimientos y puntos a confirmar.",
       "fecha": "2026-12-10",
-      "estatus": "En evaluación"
+      "estatus": "En evaluación",
+      "palabras": [
+        "marcas",
+        "inmuebles",
+        "fideicomiso sucesorio",
+        "planeación patrimonial",
+        "herencia",
+        "fideicomisarios sustitutos",
+        "comité técnico",
+        "Banregio",
+        "Actinver",
+        "BBVA",
+        "Bancrea",
+        "Invex",
+        "Banorte",
+        "IMPI",
+        "honorarios",
+        "costo a 3 años",
+        "vigencia",
+        "cotización"
+      ]
     },
     {
       "carpeta": "EstructuraCostos",
@@ -19,7 +39,27 @@
       "titulo": "Reporte de tarifas y comisiones fiduciarias",
       "descripcion": "BBVA, Invex y Banregio para Aceites NSN, Integradora RVS y Grupo Francomexicano Roux: honorarios, cuadro comparativo y diagrama radial.",
       "fecha": "2026-11-03",
-      "estatus": "Cotizaciones base vigentes"
+      "estatus": "Cotizaciones base vigentes",
+      "palabras": [
+        "control accionario",
+        "acciones",
+        "partes sociales",
+        "dividendos",
+        "BBVA",
+        "Invex",
+        "Banregio",
+        "Aceites NSN",
+        "Integradora RVS",
+        "Grupo Francomexicano Roux",
+        "honorarios",
+        "tarifas",
+        "comisiones",
+        "poderes",
+        "modificaciones",
+        "subcuentas",
+        "SPEI",
+        "cotización"
+      ]
     }
   ]
 }
