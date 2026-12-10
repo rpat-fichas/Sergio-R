@@ -5,11 +5,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="robots" content="noindex, nofollow">
     <title>Portal de Fichas Técnicas · Sergio R | Ramírez Palos &amp; Aréchiga Temores</title>
-    <script src="assets/acceso.js?v=20261210a" data-pagina="portada"></script>
+    <script src="assets/acceso.js?v=20261210e" data-pagina="portada"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="assets/rpat.css?v=20261210d">
+    <link rel="stylesheet" href="assets/rpat.css?v=20261210e">
 </head>
 <body>
 
@@ -62,15 +62,52 @@
             <div class="card-header">
                 <div class="card-title-group">
                     <div class="title-accent-bar"></div>
-                    <h2 class="card-title">Fichas disponibles</h2>
+                    <h2 class="card-title">Buscador de fichas</h2>
                 </div>
             </div>
-            <!-- Las tarjetas se generan solas a partir de fichas.json -->
-            <div class="fichas-grid" id="fichas-grid"></div>
-            <div class="fichas-vacio" id="fichas-vacio" hidden>
-                <strong>Próximamente</strong>
-                Las fichas de su expediente aparecerán aquí en cuanto estén listas.
+
+            <!-- La lista se genera sola a partir de fichas.json. Filtros por tema, estatus y lugar. -->
+            <label class="idx-search">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#5a6275" stroke-width="2.4" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+                <input type="search" id="idx-q" placeholder="Buscar por título, tema, lugar o palabra clave…" aria-label="Buscar fichas">
+            </label>
+
+            <div class="idx-layout" id="idx-layout">
+                <div>
+                    <div class="idx-bar">
+                        <span class="idx-count" id="idx-count">Cargando fichas…</span>
+                        <div class="idx-bar-right">
+                            <button type="button" class="btn-filtros-movil" id="btn-filtros-movil">Filtros <span class="filtros-tab-n" id="n-filtros-movil"></span></button>
+                            <select class="idx-select" id="idx-orden" aria-label="Ordenar fichas">
+                                <option value="reciente">Más recientes primero</option>
+                                <option value="antigua">Más antiguas primero</option>
+                                <option value="titulo">Título (A-Z)</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div id="idx-lista"></div>
+                    <p class="idx-empty" id="idx-empty">No hay fichas con esos criterios. <button type="button" id="idx-reset">Limpiar búsqueda y filtros</button></p>
+                </div>
+
+                <aside class="filtros-panel" id="filtros-panel" aria-label="Filtros">
+                    <div class="filtros-head">
+                        <span class="filtros-title">Filtros</span>
+                        <button type="button" class="btn-contraer" id="btn-contraer" aria-label="Contraer filtros" title="Contraer filtros">›</button>
+                    </div>
+                    <div class="filtros-body">
+                        <div class="filtro-grupo"><h4>Tema</h4><div id="f-tema"></div></div>
+                        <div class="filtro-grupo"><h4>Estatus</h4><div id="f-estatus"></div></div>
+                        <div class="filtro-grupo"><h4>Lugar</h4><div id="f-lugar"></div></div>
+                        <button type="button" class="btn-limpiar" id="btn-limpiar">Limpiar filtros</button>
+                    </div>
+                    <button type="button" class="filtros-tab" id="filtros-tab" aria-label="Mostrar filtros" title="Mostrar filtros">
+                        <span aria-hidden="true">‹</span>
+                        <span class="filtros-tab-txt">Filtros</span>
+                        <span class="filtros-tab-n" id="n-filtros"></span>
+                    </button>
+                </aside>
             </div>
+            <div class="filtros-overlay" id="filtros-overlay"></div>
         </section>
     </main>
 
@@ -94,14 +131,27 @@
     </footer>
 
     <script>
-        /* Tarjetas de fichas (2-2) generadas a partir de fichas.json */
+        /* Buscador de fichas: lista, búsqueda, filtros y orden a partir de fichas.json */
         (function () {
             var MESES = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
-            var grid = document.getElementById('fichas-grid');
-            var vacio = document.getElementById('fichas-vacio');
+            var GRUPOS = ['tema', 'estatus', 'lugar'];
+            var fichas = [];
+            var sel = { tema: [], estatus: [], lugar: [] };
+            var $ = function (id) { return document.getElementById(id); };
+            var lista = $('idx-lista'), cuenta = $('idx-count'), vacio = $('idx-empty'),
+                q = $('idx-q'), orden = $('idx-orden'), layout = $('idx-layout'),
+                panel = $('filtros-panel'), overlay = $('filtros-overlay');
+
             function fechaCorta(iso) {
                 var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso || '');
                 return m ? parseInt(m[3], 10) + ' ' + MESES[parseInt(m[2], 10) - 1] + ' ' + m[1] : (iso || '');
+            }
+            function norm(t) { return (t || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''); }
+            function claseEstatus(e) {
+                var n = norm(e);
+                if (n.indexOf('negociacion') !== -1 || n.indexOf('borrador') !== -1) return 'st-neg';
+                if (n.indexOf('revision') !== -1) return 'st-rev';
+                return 'st-ok';
             }
             function el(tag, cls, txt) {
                 var n = document.createElement(tag);
@@ -109,40 +159,102 @@
                 if (txt != null) n.textContent = txt;
                 return n;
             }
-            function dato(etq, val) {
-                var d = el('div', 'ficha-fact');
-                d.appendChild(el('span', 'ficha-fact-label', etq));
-                d.appendChild(el('span', 'ficha-fact-value', val));
-                return d;
-            }
-            function tarjeta(fi) {
-                var c = el('article', 'ficha-card');
-                var etq = fi.etiqueta || [fi.tema, fi.lugar].filter(Boolean).join(' · ');
-                if (etq) c.appendChild(el('div', 'ficha-card-tag', etq));
-                c.appendChild(el('h3', 'ficha-card-title', fi.titulo));
-                if (fi.descripcion) c.appendChild(el('p', 'ficha-card-desc', fi.descripcion));
-                var facts = el('div', 'ficha-card-facts');
-                facts.appendChild(dato('Fecha', fechaCorta(fi.fecha)));
-                facts.appendChild(dato('Estatus', fi.estatus || '—'));
-                c.appendChild(facts);
-                var a = el('a', 'btn-ficha', 'Ver ficha →');
+            function item(fi) {
+                var c = el('article', 'idx-item');
+                var izq = el('div');
+                izq.appendChild(el('div', 'idx-tag', [fi.tema, fi.lugar].filter(Boolean).join(' · ')));
+                izq.appendChild(el('h3', 'idx-title', fi.titulo));
+                if (fi.descripcion) izq.appendChild(el('p', 'idx-desc', fi.descripcion));
+                var meta = el('div', 'idx-meta');
+                var f = el('span'); f.innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#5a6275" stroke-width="2.2" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>'; f.appendChild(document.createTextNode(fechaCorta(fi.fecha)));
+                meta.appendChild(f);
+                meta.appendChild(el('span', 'status-pill ' + claseEstatus(fi.estatus), fi.estatus));
+                izq.appendChild(meta);
+                c.appendChild(izq);
+                var a = el('a', 'idx-go', 'Ver ficha →');
                 a.href = 'fichas/' + encodeURIComponent(fi.carpeta) + '/';
                 c.appendChild(a);
                 return c;
             }
+            function opciones(grupo) {
+                var cont = {};
+                fichas.forEach(function (fi) { var v = fi[grupo]; if (v) cont[v] = (cont[v] || 0) + 1; });
+                var box = $('f-' + grupo);
+                box.innerHTML = '';
+                Object.keys(cont).sort(function (a, b) { return a.localeCompare(b, 'es'); }).forEach(function (v) {
+                    var lab = el('label', 'filtro-op');
+                    var s = el('span');
+                    var inp = el('input'); inp.type = 'checkbox'; inp.value = v;
+                    inp.checked = sel[grupo].indexOf(v) !== -1;
+                    inp.addEventListener('change', function () {
+                        if (inp.checked) sel[grupo].push(v); else sel[grupo] = sel[grupo].filter(function (x) { return x !== v; });
+                        pintar();
+                    });
+                    s.appendChild(inp); s.appendChild(document.createTextNode(v));
+                    lab.appendChild(s); lab.appendChild(el('i', null, String(cont[v])));
+                    box.appendChild(lab);
+                });
+            }
+            function nFiltros() { return sel.tema.length + sel.estatus.length + sel.lugar.length; }
+            function pintar() {
+                var t = norm(q.value.trim());
+                var res = fichas.filter(function (fi) {
+                    for (var i = 0; i < GRUPOS.length; i++) {
+                        var g = GRUPOS[i];
+                        if (sel[g].length && sel[g].indexOf(fi[g]) === -1) return false;
+                    }
+                    if (!t) return true;
+                    return norm([fi.titulo, fi.descripcion, fi.tema, fi.lugar, fi.estatus, fi.etiqueta].join(' ')).indexOf(t) !== -1;
+                });
+                var o = orden.value;
+                res.sort(function (a, b) {
+                    if (o === 'titulo') return a.titulo.localeCompare(b.titulo, 'es');
+                    if (o === 'antigua') return (a.fecha || '').localeCompare(b.fecha || '');
+                    return (b.fecha || '').localeCompare(a.fecha || '');
+                });
+                lista.innerHTML = '';
+                res.forEach(function (fi) { lista.appendChild(item(fi)); });
+                var n = nFiltros();
+                cuenta.textContent = res.length + ' de ' + fichas.length + (fichas.length === 1 ? ' ficha' : ' fichas') + (n ? ' · ' + n + (n === 1 ? ' filtro activo' : ' filtros activos') : '');
+                vacio.style.display = res.length ? 'none' : 'block';
+                $('n-filtros').textContent = n ? String(n) : '';
+                $('n-filtros-movil').textContent = n ? String(n) : '';
+            }
+            function limpiarFiltros() { sel = { tema: [], estatus: [], lugar: [] }; GRUPOS.forEach(opciones); pintar(); }
+
+            /* Contraer / mostrar el panel (computadora) y abrir / cerrar (celular) */
+            var CLAVE_PANEL = 'rpat_filtros_contraidos';
+            function esMovil() { return window.matchMedia('(max-width: 900px)').matches; }
+            function contraer(si) {
+                layout.classList.toggle('filtros-contraidos', si);
+                try { localStorage.setItem(CLAVE_PANEL, si ? '1' : '0'); } catch (e) {}
+            }
+            function abrirMovil(si) { panel.classList.toggle('abierto', si); overlay.classList.toggle('abierto', si); }
+            try { if (localStorage.getItem(CLAVE_PANEL) === '1') layout.classList.add('filtros-contraidos'); } catch (e) {}
+            $('btn-contraer').addEventListener('click', function () { if (esMovil()) abrirMovil(false); else contraer(true); });
+            $('filtros-tab').addEventListener('click', function () { contraer(false); });
+            $('btn-filtros-movil').addEventListener('click', function () { abrirMovil(true); });
+            overlay.addEventListener('click', function () { abrirMovil(false); });
+            $('btn-limpiar').addEventListener('click', limpiarFiltros);
+            $('idx-reset').addEventListener('click', function () { q.value = ''; limpiarFiltros(); });
+            q.addEventListener('input', pintar);
+            orden.addEventListener('change', pintar);
+
             fetch('fichas.json?v=' + Date.now(), { cache: 'no-store' })
                 .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
                 .then(function (data) {
-                    var fichas = ((data && data.fichas) || []).slice().sort(function (a, b) {
-                        return (b.fecha || '').localeCompare(a.fecha || '');
+                    fichas = ((data && data.fichas) || []).map(function (fi) {
+                        if ((!fi.tema || !fi.lugar) && fi.etiqueta) {
+                            var p = fi.etiqueta.split('·');
+                            fi.tema = fi.tema || (p[0] || '').trim();
+                            fi.lugar = fi.lugar || (p[1] || '').trim();
+                        }
+                        return fi;
                     });
-                    fichas.forEach(function (fi) { grid.appendChild(tarjeta(fi)); });
-                    vacio.hidden = fichas.length > 0;
+                    GRUPOS.forEach(opciones);
+                    pintar();
                 })
-                .catch(function () {
-                    vacio.hidden = false;
-                    vacio.innerHTML = '<strong>No se pudieron cargar las fichas</strong>Recargue la página.';
-                });
+                .catch(function () { cuenta.textContent = 'No se pudieron cargar las fichas. Recargue la página.'; });
         })();
     </script>
 </body>

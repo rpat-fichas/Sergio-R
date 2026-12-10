@@ -849,6 +849,47 @@
     .nav-links li { flex: 0 0 auto; white-space: nowrap; }
     .nav-links a.nav-back { color: var(--white); font-weight: 800; }
     @media (max-width: 1100px) { .nav-links { justify-content: flex-start; } .nav-links li:first-child { margin-left: auto; } }
+
+    /* Diagrama radial comparativo (formato de fichas comparativas) */
+    #radar-compuesto { text-align: center; }
+    #radar-compuesto .radial-chart-title { margin-bottom: 4px; }
+    #radar-compuesto .rc-sub, #radar-compuesto .rc-hint { font-size: 0.8rem; color: var(--slate-grey); }
+    #radar-compuesto .rc-hint { font-size: 0.75rem; margin-bottom: 8px; }
+    #radar-compuesto .rc-legend { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 14px 0 8px; }
+    #radar-compuesto .legend-btn { display: inline-flex; align-items: center; gap: 7px; font: inherit; font-size: 0.8rem; font-weight: 700; color: var(--navy-dark); background: #ffffff; border: 1.5px solid var(--color-border); border-radius: 999px; padding: 6px 13px; cursor: pointer; transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease, opacity 0.35s ease; -webkit-tap-highlight-color: transparent; }
+    #radar-compuesto .legend-btn:hover, #radar-compuesto .legend-btn:focus-visible, #radar-compuesto .legend-btn[aria-pressed="true"] { transform: translateY(-2px); box-shadow: 0 6px 16px rgba(0, 56, 101, 0.15); border-color: var(--navy-dark); outline: none; }
+    #radar-compuesto .legend-swatch { width: 13px; height: 13px; border-radius: 4px; display: inline-block; flex-shrink: 0; transition: transform 0.25s ease; }
+    #radar-compuesto .legend-btn:hover .legend-swatch, #radar-compuesto .legend-btn[aria-pressed="true"] .legend-swatch { transform: scale(1.2); }
+    #radar-compuesto .rc-svg { width: 100%; max-width: 600px; margin: 0 auto; }
+    #radar-compuesto .rc-svg svg { width: 100%; height: auto; display: block; }
+    #radar-compuesto .rc-note { font-size: 0.75rem; color: var(--slate-grey); margin-top: 8px; text-align: left; }
+    #radar-compuesto .chart-mob { display: none; }
+    #radar-compuesto .rubro-list { list-style: none; text-align: left; margin: 12px 0 0; padding: 0; }
+    #radar-compuesto .rubro-list li { padding: 9px 0; border-top: 1px solid var(--color-border); }
+    #radar-compuesto .rubro-head { display: flex; align-items: center; gap: 9px; font-weight: 800; color: var(--navy-dark); margin-bottom: 6px; font-size: 0.88rem; }
+    #radar-compuesto .rubro-n { flex: 0 0 auto; width: 22px; height: 22px; border-radius: 50%; background: var(--navy-dark); color: #ffffff; font-size: 0.72rem; font-weight: 800; display: inline-flex; align-items: center; justify-content: center; }
+    #radar-compuesto .rubro-chips { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 10px; }
+    #radar-compuesto .rubro-chip { display: inline-flex; flex-wrap: wrap; align-items: center; column-gap: 5px; font-size: 0.8rem; font-weight: 600; color: var(--c); }
+    #radar-compuesto .rubro-chip i { width: 9px; height: 9px; border-radius: 2px; display: inline-block; flex-shrink: 0; }
+    #radar-compuesto .rubro-chip b { white-space: nowrap; flex-basis: 100%; padding-left: 14px; }
+    #radar-compuesto .rf { transition: fill-opacity 0.35s ease, opacity 0.35s ease; cursor: pointer; }
+    #radar-compuesto .rl { transition: stroke-width 0.35s ease, opacity 0.35s ease; }
+    #radar-compuesto .rt, #radar-compuesto .rubro-chip { transition: opacity 0.35s ease; }
+    #radar-compuesto[data-focus] .rf, #radar-compuesto[data-focus] .rl, #radar-compuesto[data-focus] .rt,
+    #radar-compuesto[data-focus] .rubro-chip, #radar-compuesto[data-focus] .legend-btn { opacity: 0.22; }
+    #radar-compuesto[data-focus="bbva"] [data-b="bbva"], #radar-compuesto[data-focus="invex"] [data-b="invex"],
+    #radar-compuesto[data-focus="banregio"] [data-b="banregio"] { opacity: 1; }
+    #radar-compuesto[data-focus="bbva"] .rf[data-b="bbva"], #radar-compuesto[data-focus="invex"] .rf[data-b="invex"],
+    #radar-compuesto[data-focus="banregio"] .rf[data-b="banregio"] { fill-opacity: 0.68; }
+    #radar-compuesto[data-focus="bbva"] .rl[data-b="bbva"], #radar-compuesto[data-focus="invex"] .rl[data-b="invex"],
+    #radar-compuesto[data-focus="banregio"] .rl[data-b="banregio"] { stroke-width: 4; }
+    @media (max-width: 640px) {
+      #radar-compuesto .chart-desk { display: none; }
+      #radar-compuesto .chart-mob { display: block; }
+      #radar-compuesto .rc-svg.chart-mob { max-width: 340px; }
+      .radial-chart-container { padding: 18px 14px; }
+    }
+    @media (prefers-reduced-motion: reduce) { #radar-compuesto * { transition: none !important; } }
   </style>
 </head>
 <body>
@@ -915,7 +956,7 @@
         <div class="bank-card-header" onclick="toggleAccordion('banco-bbva')">
           <div>
             <h3 class="bank-card-title">1.1. BBVA México, S.A. &mdash; Aceites NSN</h3>
-            <div class="bank-card-sub">Sociedad Asignada: <strong>Aceites NSN</strong> | Propuesta: Control Accionario con Pago de Dividendos | Titular: Max Aréchiga</div>
+            <div class="bank-card-sub">Sociedad Asignada: <strong>Aceites NSN</strong> | Propuesta: Control Accionario con Pago de Dividendos</div>
           </div>
           <div class="bank-header-meta">
             <span class="bank-badge">Aceites NSN</span>
@@ -1027,7 +1068,7 @@
         <div class="bank-card-header" onclick="toggleAccordion('banco-invex')">
           <div>
             <h3 class="bank-card-title">1.2. Banco INVEX, S.A. &mdash; Integradora RVS</h3>
-            <div class="bank-card-sub">Sociedad Asignada: <strong>Integradora RVS, S.A. de C.V.</strong> | Propuesta: Fideicomiso | Titular: Salvador Villalobos Sánchez</div>
+            <div class="bank-card-sub">Sociedad Asignada: <strong>Integradora RVS, S.A. de C.V.</strong> | Propuesta: Fideicomiso</div>
           </div>
           <div class="bank-header-meta">
             <span class="bank-badge">Integradora RVS</span>
@@ -1142,7 +1183,7 @@
         <div class="bank-card-header" onclick="toggleAccordion('banco-banregio')">
           <div>
             <h3 class="bank-card-title">1.3. Banco Regional, S.A. / Banregio &mdash; Grupo Francomexicano Roux</h3>
-            <div class="bank-card-sub">Sociedad Asignada: <strong>Grupo Francomexicano Roux</strong> | Propuesta: Fideicomiso Patrimonial y Control Accionario | Titular: María del Socorro Díaz Mercenario</div>
+            <div class="bank-card-sub">Sociedad Asignada: <strong>Grupo Francomexicano Roux</strong> | Propuesta: Fideicomiso Patrimonial y Control Accionario</div>
           </div>
           <div class="bank-header-meta">
             <span class="bank-badge">Grupo Roux</span>
@@ -1361,115 +1402,113 @@
 
       <!-- DIAGRAMA RADIAL COMPARATIVO DE ESTRUCTURA DE COSTOS -->
       <div id="diagrama-radial" class="radial-chart-container">
-        <div class="radial-chart-header">
-          <div>
-            <h3 class="radial-chart-title">Diagrama Radial Comparativo: Comportamiento por Concepto</h3>
-            <p style="font-size: 0.8rem; color: var(--slate-grey); margin-top: 3px;">
-              Escala normalizada relativa (0 a 100 con escalones del 20%) y valores monetarios de referencia por institución y sociedad.
-            </p>
+        <div id="radar-compuesto">
+          <h3 class="radial-chart-title">Diagrama Radial Comparativo de Costos por Rubro</h3>
+          <p class="rc-sub">Superposición de las tres cotizaciones · montos en MXN antes de IVA (1,000 = 1 MIL)</p>
+          <div class="rc-legend" role="group" aria-label="Resaltar una cotización">
+          <button type="button" class="legend-btn" data-b="bbva" aria-pressed="false"><span class="legend-swatch" style="background-color:#1A9FD9;"></span>BBVA (Aceites NSN) · $355 MIL</button>
+          <button type="button" class="legend-btn" data-b="invex" aria-pressed="false"><span class="legend-swatch" style="background-color:#C4502A;"></span>Invex (Integradora RVS) · $502.5 MIL</button>
+          <button type="button" class="legend-btn" data-b="banregio" aria-pressed="false"><span class="legend-swatch" style="background-color:#F08A24;"></span>Banregio (Grupo Roux) · $353.5 MIL</button>
           </div>
-          <div class="radial-chart-legend">
-            <div class="legend-item">
-              <span class="legend-color-dot" style="background-color: #0E5283;"></span>
-              <span style="color: #0E5283;">BBVA (Aceites NSN)</span>
-            </div>
-            <div class="legend-item">
-              <span class="legend-color-dot" style="background-color: #6B1D2F;"></span>
-              <span style="color: #6B1D2F;">INVEX (Integradora RVS)</span>
-            </div>
-            <div class="legend-item">
-              <span class="legend-color-dot" style="background-color: #2e7d32;"></span>
-              <span style="color: #2e7d32;">Banregio (Grupo Roux)</span>
-            </div>
+          <p class="rc-hint">Toque o pase el cursor sobre el nombre de un banco para resaltar sus montos.</p>
+          <div class="rc-svg chart-desk">
+<svg viewBox="0 0 600 500" role="img" aria-label="Diagrama radial superpuesto de BBVA, Invex y Banregio">
+<polygon points="300.0,122.0 421.7,210.4 375.2,353.6 224.8,353.6 178.3,210.4" fill="#ffffff" stroke="#D4E0EB" stroke-width="2.5" stroke-linejoin="round"/>
+<line x1="300" y1="250" x2="300.0" y2="122.0" stroke="#D4E0EB" stroke-width="1.2"/>
+<line x1="300" y1="250" x2="421.7" y2="210.4" stroke="#D4E0EB" stroke-width="1.2"/>
+<line x1="300" y1="250" x2="375.2" y2="353.6" stroke="#D4E0EB" stroke-width="1.2"/>
+<line x1="300" y1="250" x2="224.8" y2="353.6" stroke="#D4E0EB" stroke-width="1.2"/>
+<line x1="300" y1="250" x2="178.3" y2="210.4" stroke="#D4E0EB" stroke-width="1.2"/>
+<polygon class="rf" data-b="invex" points="300,250 300.0,122.0 421.7,210.4" fill="rgb(196,80,42)" fill-opacity="0.24"/>
+<polygon class="rf" data-b="invex" points="300,250 421.7,210.4 375.2,353.6" fill="rgb(196,80,42)" fill-opacity="0.24"/>
+<polygon class="rf" data-b="invex" points="300,250 315.0,270.7 285.0,270.7" fill="rgb(196,80,42)" fill-opacity="0.24"/>
+<polygon class="rf" data-b="invex" points="300,250 287.5,267.3 279.7,243.4" fill="rgb(196,80,42)" fill-opacity="0.24"/>
+<polygon class="rf" data-b="invex" points="300,250 178.3,210.4 300.0,122.0" fill="rgb(196,80,42)" fill-opacity="0.24"/>
+<polygon class="rf" data-b="bbva" points="300,250 300.0,147.6 397.4,218.4" fill="rgb(26,159,217)" fill-opacity="0.24"/>
+<polygon class="rf" data-b="bbva" points="300,250 381.2,223.6 350.2,319.0" fill="rgb(26,159,217)" fill-opacity="0.24"/>
+<polygon class="rf" data-b="bbva" points="300,250 375.2,353.6 224.8,353.6" fill="rgb(26,159,217)" fill-opacity="0.24"/>
+<polygon class="rf" data-b="bbva" points="300,250 224.8,353.6 178.3,210.4" fill="rgb(26,159,217)" fill-opacity="0.24"/>
+<polygon class="rf" data-b="bbva" points="300,250 214.0,222.1 300.0,159.6" fill="rgb(26,159,217)" fill-opacity="0.24"/>
+<polygon class="rf" data-b="banregio" points="300,250 300.0,122.0 421.7,210.4" fill="rgb(240,138,36)" fill-opacity="0.24"/>
+<polygon class="rf" data-b="banregio" points="300,250 381.2,223.6 350.2,319.0" fill="rgb(240,138,36)" fill-opacity="0.24"/>
+<polygon class="rf" data-b="banregio" points="300,250 360.2,332.8 239.8,332.8" fill="rgb(240,138,36)" fill-opacity="0.24"/>
+<polygon class="rf" data-b="banregio" points="300,250 282.4,274.2 271.6,240.8" fill="rgb(240,138,36)" fill-opacity="0.24"/>
+<polygon class="rf" data-b="banregio" points="300,250 214.4,222.2 300.0,160.0" fill="rgb(240,138,36)" fill-opacity="0.24"/>
+<polygon points="300.0,218.0 330.4,240.1 318.8,275.9 281.2,275.9 269.6,240.1" fill="none" stroke="#71889C" stroke-opacity="0.45" stroke-width="1.3" stroke-dasharray="4 4" stroke-linejoin="round"/>
+<polygon points="300.0,186.0 360.9,230.2 337.6,301.8 262.4,301.8 239.1,230.2" fill="none" stroke="#71889C" stroke-opacity="0.45" stroke-width="1.3" stroke-dasharray="4 4" stroke-linejoin="round"/>
+<polygon points="300.0,154.0 391.3,220.3 356.4,327.7 243.6,327.7 208.7,220.3" fill="none" stroke="#71889C" stroke-opacity="0.45" stroke-width="1.3" stroke-dasharray="4 4" stroke-linejoin="round"/>
+<path class="rl" data-b="invex" d="M300.0,122.0 L421.7,210.4 L421.7,210.4 L375.2,353.6 L315.0,270.7 L285.0,270.7 L287.5,267.3 L279.7,243.4 L178.3,210.4 L300.0,122.0 Z" fill="none" stroke="#A03D1D" stroke-width="2.4" stroke-linejoin="round"/>
+<path class="rl" data-b="bbva" d="M300.0,147.6 L397.4,218.4 L381.2,223.6 L350.2,319.0 L375.2,353.6 L224.8,353.6 L224.8,353.6 L178.3,210.4 L214.0,222.1 L300.0,159.6 Z" fill="none" stroke="#0F7FB3" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="2 3"/>
+<path class="rl" data-b="banregio" d="M300.0,122.0 L421.7,210.4 L381.2,223.6 L350.2,319.0 L360.2,332.8 L239.8,332.8 L282.4,274.2 L271.6,240.8 L214.4,222.2 L300.0,160.0 Z" fill="none" stroke="#C96C10" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="6 3"/>
+<g font-family="Inter, sans-serif">
+<text x="388.2" y="86.6" text-anchor="start" font-size="15" fill="#71889C">Aceptación</text>
+<text class="rt" data-b="bbva" x="388.2" y="105.6" text-anchor="start" font-size="15" font-weight="800" fill="#0F7FB3">BBVA $40 MIL</text>
+<text class="rt" data-b="invex" x="388.2" y="123.6" text-anchor="start" font-size="15" font-weight="800" fill="#A03D1D">Invex $50 MIL</text>
+<text class="rt" data-b="banregio" x="388.2" y="141.6" text-anchor="start" font-size="15" font-weight="800" fill="#C96C10">Banregio $50 MIL</text>
+<text x="442.7" y="282.4" text-anchor="start" font-size="15" fill="#71889C">Admin. anual</text>
+<text class="rt" data-b="bbva" x="442.7" y="301.4" text-anchor="start" font-size="15" font-weight="800" fill="#0F7FB3">BBVA $100 MIL</text>
+<text class="rt" data-b="invex" x="442.7" y="319.4" text-anchor="start" font-size="15" font-weight="800" fill="#A03D1D">Invex $150 MIL</text>
+<text class="rt" data-b="banregio" x="442.7" y="337.4" text-anchor="start" font-size="15" font-weight="800" fill="#C96C10">Banregio $100 MIL</text>
+<text x="300.0" y="402.0" text-anchor="middle" font-size="15" fill="#71889C">Modificaciones</text>
+<text class="rt" data-b="bbva" x="300.0" y="421.0" text-anchor="middle" font-size="15" font-weight="800" fill="#0F7FB3">BBVA $25 MIL</text>
+<text class="rt" data-b="invex" x="300.0" y="439.0" text-anchor="middle" font-size="15" font-weight="800" fill="#A03D1D">Invex $5 MIL</text>
+<text class="rt" data-b="banregio" x="300.0" y="457.0" text-anchor="middle" font-size="15" font-weight="800" fill="#C96C10">Banregio $20 MIL</text>
+<text x="157.3" y="282.4" text-anchor="end" font-size="15" fill="#71889C">Poderes</text>
+<text class="rt" data-b="bbva" x="157.3" y="301.4" text-anchor="end" font-size="15" font-weight="800" fill="#0F7FB3">BBVA $15 MIL</text>
+<text class="rt" data-b="invex" x="157.3" y="319.4" text-anchor="end" font-size="15" font-weight="800" fill="#A03D1D">Invex $2.5 MIL</text>
+<text class="rt" data-b="banregio" x="157.3" y="337.4" text-anchor="end" font-size="15" font-weight="800" fill="#C96C10">Banregio $3.5 MIL</text>
+<text x="211.8" y="86.6" text-anchor="end" font-size="15" fill="#71889C">Costo 3 años</text>
+<text class="rt" data-b="bbva" x="211.8" y="105.6" text-anchor="end" font-size="15" font-weight="800" fill="#0F7FB3">BBVA $355 MIL</text>
+<text class="rt" data-b="invex" x="211.8" y="123.6" text-anchor="end" font-size="15" font-weight="800" fill="#A03D1D">Invex $502.5 MIL</text>
+<text class="rt" data-b="banregio" x="211.8" y="141.6" text-anchor="end" font-size="15" font-weight="800" fill="#C96C10">Banregio $353.5 MIL</text>
+</g></svg>
           </div>
-        </div>
-
-        <div class="radar-wrapper">
-          <svg class="radar-svg" viewBox="0 0 540 540">
-            <!-- Centro: (270, 270), Radio máximo: 175 -->
-            <polygon class="radar-grid-line" points="270,235 303.3,259.2 290.6,298.3 249.4,298.3 236.7,259.2" />
-            <polygon class="radar-grid-line" points="270,200 336.6,248.4 311.1,326.6 228.9,326.6 203.4,248.4" />
-            <polygon class="radar-grid-line" points="270,165 369.9,237.6 331.7,355.0 208.3,355.0 170.1,237.6" />
-            <polygon class="radar-grid-line" points="270,130 403.1,226.7 352.3,383.3 187.7,383.3 136.9,226.7" />
-            <polygon class="radar-grid-line" style="stroke: #b5cbe0; stroke-width: 1.5; stroke-dasharray: none;" points="270,95 436.4,215.9 372.8,411.6 167.2,411.6 103.6,215.9" />
-
-            <!-- Parámetros numéricos en el eje vertical -->
-            <text class="radar-grid-val" x="270" y="232">20%</text>
-            <text class="radar-grid-val" x="270" y="197">40%</text>
-            <text class="radar-grid-val" x="270" y="162">60%</text>
-            <text class="radar-grid-val" x="270" y="127">80%</text>
-            <text class="radar-grid-val" x="270" y="92" style="font-weight:900; fill:var(--navy-dark);">100%</text>
-
-            <!-- Ejes radiales (Spokes) -->
-            <line class="radar-spoke" x1="270" y1="270" x2="270" y2="95" />
-            <line class="radar-spoke" x1="270" y1="270" x2="436.4" y2="215.9" />
-            <line class="radar-spoke" x1="270" y1="270" x2="372.8" y2="411.6" />
-            <line class="radar-spoke" x1="270" y1="270" x2="167.2" y2="411.6" />
-            <line class="radar-spoke" x1="270" y1="270" x2="103.6" y2="215.9" />
-
-            <!-- Etiquetas de Ejes con Parámetros Máximos de Referencia -->
-            <text class="radar-axis-label" x="270" y="68">ACEPTACIÓN / APERTURA</text>
-            <text class="radar-axis-label" x="270" y="80" style="font-size: 9.5px; fill: var(--slate-grey); font-weight:600;">(Máx: $50,000 M.N.)</text>
-
-            <text class="radar-axis-label" x="446" y="212" style="text-anchor: start;">ADMINISTRACIÓN ANUAL</text>
-            <text class="radar-axis-label" x="446" y="224" style="text-anchor: start; font-size: 9.5px; fill: var(--slate-grey); font-weight:600;">(Máx: $150,000 M.N.)</text>
-
-            <text class="radar-axis-label" x="390" y="434" style="text-anchor: start;">MODIFICATORIOS</text>
-            <text class="radar-axis-label" x="390" y="446" style="text-anchor: start; font-size: 9.5px; fill: var(--slate-grey); font-weight:600;">(Máx: $25,000 M.N.)</text>
-
-            <text class="radar-axis-label" x="150" y="434" style="text-anchor: end;">PODERES Y ACTOS</text>
-            <text class="radar-axis-label" x="150" y="446" style="text-anchor: end; font-size: 9.5px; fill: var(--slate-grey); font-weight:600;">(Máx: $15,000 M.N.)</text>
-
-            <text class="radar-axis-label" x="92" y="212" style="text-anchor: end;">CARGOS EXTRA / RIESGO</text>
-            <text class="radar-axis-label" x="92" y="224" style="text-anchor: end; font-size: 9.5px; fill: var(--slate-grey); font-weight:600;">(Subcuentas / Litigios)</text>
-
-            <!-- POLÍGONO 1: BBVA MÉXICO -->
-            <polygon class="radar-polygon"
-              points="270,130 381.0,233.9 372.8,411.6 167.2,411.6 220.1,253.8"
-              style="fill: #0E5283; stroke: #0E5283;" />
-            <circle class="radar-point" cx="270" cy="130" r="4.5" fill="#0E5283" />
-            <circle class="radar-point" cx="381.0" cy="233.9" r="4.5" fill="#0E5283" />
-            <circle class="radar-point" cx="372.8" cy="411.6" r="4.5" fill="#0E5283" />
-            <circle class="radar-point" cx="167.2" cy="411.6" r="4.5" fill="#0E5283" />
-            <circle class="radar-point" cx="220.1" cy="253.8" r="4.5" fill="#0E5283" />
-
-            <!-- POLÍGONO 2: BANCO INVEX -->
-            <polygon class="radar-polygon"
-              points="270,95 436.4,215.9 290.6,298.3 252.8,293.6 178.4,239.2"
-              style="fill: #6B1D2F; stroke: #6B1D2F;" />
-            <circle class="radar-point" cx="270" cy="95" r="4.5" fill="#6B1D2F" />
-            <circle class="radar-point" cx="436.4" cy="215.9" r="4.5" fill="#6B1D2F" />
-            <circle class="radar-point" cx="290.6" cy="298.3" r="4.5" fill="#6B1D2F" />
-            <circle class="radar-point" cx="252.8" cy="293.6" r="4.5" fill="#6B1D2F" />
-            <circle class="radar-point" cx="178.4" cy="239.2" r="4.5" fill="#6B1D2F" />
-
-            <!-- POLÍGONO 3: BANREGIO -->
-            <polygon class="radar-polygon"
-              points="270,95 381.0,233.9 352.3,383.3 234.0,319.6 120.2,221.3"
-              style="fill: #2e7d32; stroke: #2e7d32;" />
-            <circle class="radar-point" cx="270" cy="95" r="4.5" fill="#2e7d32" />
-            <circle class="radar-point" cx="381.0" cy="233.9" r="4.5" fill="#2e7d32" />
-            <circle class="radar-point" cx="352.3" cy="383.3" r="4.5" fill="#2e7d32" />
-            <circle class="radar-point" cx="234.0" cy="319.6" r="4.5" fill="#2e7d32" />
-            <circle class="radar-point" cx="120.2" cy="221.3" r="4.5" fill="#2e7d32" />
-
-            <!-- Valores Anotados -->
-            <text class="radar-tooltip" x="278" y="132" fill="#0E5283">$40k</text>
-            <text class="radar-tooltip" x="278" y="100" fill="#6B1D2F">$50k</text>
-
-            <text class="radar-tooltip" x="388" y="244" fill="#0E5283">$100k</text>
-            <text class="radar-tooltip" x="424" y="210" fill="#6B1D2F">$150k</text>
-
-            <text class="radar-tooltip" x="376" y="408" fill="#0E5283">$25k</text>
-            <text class="radar-tooltip" x="345" y="375" fill="#2e7d32">$20k</text>
-            <text class="radar-tooltip" x="296" y="306" fill="#6B1D2F">$5k</text>
-
-            <text class="radar-tooltip" x="135" y="408" fill="#0E5283">$15k</text>
-            <text class="radar-tooltip" x="195" y="325" fill="#2e7d32">$3.5k</text>
-            <text class="radar-tooltip" x="238" y="306" fill="#6B1D2F">$2.5k</text>
-
-            <text class="radar-tooltip" x="85" y="235" fill="#2e7d32">+50% / $24k</text>
-          </svg>
+          <div class="rc-svg chart-mob">
+<svg viewBox="0 0 300 280" role="img" aria-label="Diagrama radial superpuesto de BBVA, Invex y Banregio">
+<polygon points="150.0,30.0 254.6,106.0 214.7,229.0 85.3,229.0 45.4,106.0" fill="#ffffff" stroke="#D4E0EB" stroke-width="2.5" stroke-linejoin="round"/>
+<line x1="150" y1="140" x2="150.0" y2="30.0" stroke="#D4E0EB" stroke-width="1.2"/>
+<line x1="150" y1="140" x2="254.6" y2="106.0" stroke="#D4E0EB" stroke-width="1.2"/>
+<line x1="150" y1="140" x2="214.7" y2="229.0" stroke="#D4E0EB" stroke-width="1.2"/>
+<line x1="150" y1="140" x2="85.3" y2="229.0" stroke="#D4E0EB" stroke-width="1.2"/>
+<line x1="150" y1="140" x2="45.4" y2="106.0" stroke="#D4E0EB" stroke-width="1.2"/>
+<polygon class="rf" data-b="invex" points="150,140 150.0,30.0 254.6,106.0" fill="rgb(196,80,42)" fill-opacity="0.24"/>
+<polygon class="rf" data-b="invex" points="150,140 254.6,106.0 214.7,229.0" fill="rgb(196,80,42)" fill-opacity="0.24"/>
+<polygon class="rf" data-b="invex" points="150,140 162.9,157.8 137.1,157.8" fill="rgb(196,80,42)" fill-opacity="0.24"/>
+<polygon class="rf" data-b="invex" points="150,140 139.2,154.8 132.6,134.3" fill="rgb(196,80,42)" fill-opacity="0.24"/>
+<polygon class="rf" data-b="invex" points="150,140 45.4,106.0 150.0,30.0" fill="rgb(196,80,42)" fill-opacity="0.24"/>
+<polygon class="rf" data-b="bbva" points="150,140 150.0,52.0 233.7,112.8" fill="rgb(26,159,217)" fill-opacity="0.24"/>
+<polygon class="rf" data-b="bbva" points="150,140 219.7,117.3 193.1,199.3" fill="rgb(26,159,217)" fill-opacity="0.24"/>
+<polygon class="rf" data-b="bbva" points="150,140 214.7,229.0 85.3,229.0" fill="rgb(26,159,217)" fill-opacity="0.24"/>
+<polygon class="rf" data-b="bbva" points="150,140 85.3,229.0 45.4,106.0" fill="rgb(26,159,217)" fill-opacity="0.24"/>
+<polygon class="rf" data-b="bbva" points="150,140 76.1,116.0 150.0,62.3" fill="rgb(26,159,217)" fill-opacity="0.24"/>
+<polygon class="rf" data-b="banregio" points="150,140 150.0,30.0 254.6,106.0" fill="rgb(240,138,36)" fill-opacity="0.24"/>
+<polygon class="rf" data-b="banregio" points="150,140 219.7,117.3 193.1,199.3" fill="rgb(240,138,36)" fill-opacity="0.24"/>
+<polygon class="rf" data-b="banregio" points="150,140 201.7,211.2 98.3,211.2" fill="rgb(240,138,36)" fill-opacity="0.24"/>
+<polygon class="rf" data-b="banregio" points="150,140 134.9,160.8 125.6,132.1" fill="rgb(240,138,36)" fill-opacity="0.24"/>
+<polygon class="rf" data-b="banregio" points="150,140 76.4,116.1 150.0,62.6" fill="rgb(240,138,36)" fill-opacity="0.24"/>
+<polygon points="150.0,112.5 176.2,131.5 166.2,162.2 133.8,162.2 123.8,131.5" fill="none" stroke="#71889C" stroke-opacity="0.45" stroke-width="1.3" stroke-dasharray="4 4" stroke-linejoin="round"/>
+<polygon points="150.0,85.0 202.3,123.0 182.3,184.5 117.7,184.5 97.7,123.0" fill="none" stroke="#71889C" stroke-opacity="0.45" stroke-width="1.3" stroke-dasharray="4 4" stroke-linejoin="round"/>
+<polygon points="150.0,57.5 228.5,114.5 198.5,206.7 101.5,206.7 71.5,114.5" fill="none" stroke="#71889C" stroke-opacity="0.45" stroke-width="1.3" stroke-dasharray="4 4" stroke-linejoin="round"/>
+<path class="rl" data-b="invex" d="M150.0,30.0 L254.6,106.0 L254.6,106.0 L214.7,229.0 L162.9,157.8 L137.1,157.8 L139.2,154.8 L132.6,134.3 L45.4,106.0 L150.0,30.0 Z" fill="none" stroke="#A03D1D" stroke-width="2.4" stroke-linejoin="round"/>
+<path class="rl" data-b="bbva" d="M150.0,52.0 L233.7,112.8 L219.7,117.3 L193.1,199.3 L214.7,229.0 L85.3,229.0 L85.3,229.0 L45.4,106.0 L76.1,116.0 L150.0,62.3 Z" fill="none" stroke="#0F7FB3" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="2 3"/>
+<path class="rl" data-b="banregio" d="M150.0,30.0 L254.6,106.0 L219.7,117.3 L193.1,199.3 L201.7,211.2 L98.3,211.2 L134.9,160.8 L125.6,132.1 L76.4,116.1 L150.0,62.6 Z" fill="none" stroke="#C96C10" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="6 3"/>
+<g font-family="Inter, sans-serif">
+<circle cx="224.1" cy="38.1" r="11" fill="#003865"/><text x="224.1" y="42.6" text-anchor="middle" font-size="13" font-weight="800" fill="#ffffff">1</text>
+<circle cx="269.8" cy="178.9" r="11" fill="#003865"/><text x="269.8" y="183.4" text-anchor="middle" font-size="13" font-weight="800" fill="#ffffff">2</text>
+<circle cx="150.0" cy="266.0" r="11" fill="#003865"/><text x="150.0" y="270.5" text-anchor="middle" font-size="13" font-weight="800" fill="#ffffff">3</text>
+<circle cx="30.2" cy="178.9" r="11" fill="#003865"/><text x="30.2" y="183.4" text-anchor="middle" font-size="13" font-weight="800" fill="#ffffff">4</text>
+<circle cx="75.9" cy="38.1" r="11" fill="#003865"/><text x="75.9" y="42.6" text-anchor="middle" font-size="13" font-weight="800" fill="#ffffff">5</text>
+</g></svg>
+          </div>
+<ol class="rubro-list chart-mob">
+<li><div class="rubro-head"><span class="rubro-n">1</span><span class="rubro-name">Aceptación / estructuración</span></div><div class="rubro-chips"><span class="rubro-chip" data-b="bbva" style="--c:#0F7FB3"><i style="background:#1A9FD9"></i>BBVA <b>$40 MIL</b></span><span class="rubro-chip" data-b="invex" style="--c:#A03D1D"><i style="background:#C4502A"></i>Invex <b>$50 MIL</b></span><span class="rubro-chip" data-b="banregio" style="--c:#C96C10"><i style="background:#F08A24"></i>Banregio <b>$50 MIL</b></span></div></li>
+<li><div class="rubro-head"><span class="rubro-n">2</span><span class="rubro-name">Administración anual</span></div><div class="rubro-chips"><span class="rubro-chip" data-b="bbva" style="--c:#0F7FB3"><i style="background:#1A9FD9"></i>BBVA <b>$100 MIL</b></span><span class="rubro-chip" data-b="invex" style="--c:#A03D1D"><i style="background:#C4502A"></i>Invex <b>$150 MIL</b></span><span class="rubro-chip" data-b="banregio" style="--c:#C96C10"><i style="background:#F08A24"></i>Banregio <b>$100 MIL</b></span></div></li>
+<li><div class="rubro-head"><span class="rubro-n">3</span><span class="rubro-name">Modificaciones al contrato</span></div><div class="rubro-chips"><span class="rubro-chip" data-b="bbva" style="--c:#0F7FB3"><i style="background:#1A9FD9"></i>BBVA <b>$25 MIL</b></span><span class="rubro-chip" data-b="invex" style="--c:#A03D1D"><i style="background:#C4502A"></i>Invex <b>$5 MIL</b></span><span class="rubro-chip" data-b="banregio" style="--c:#C96C10"><i style="background:#F08A24"></i>Banregio <b>$20 MIL</b></span></div></li>
+<li><div class="rubro-head"><span class="rubro-n">4</span><span class="rubro-name">Otorgamiento de poderes</span></div><div class="rubro-chips"><span class="rubro-chip" data-b="bbva" style="--c:#0F7FB3"><i style="background:#1A9FD9"></i>BBVA <b>$15 MIL</b></span><span class="rubro-chip" data-b="invex" style="--c:#A03D1D"><i style="background:#C4502A"></i>Invex <b>$2.5 MIL</b></span><span class="rubro-chip" data-b="banregio" style="--c:#C96C10"><i style="background:#F08A24"></i>Banregio <b>$3.5 MIL</b></span></div></li>
+<li><div class="rubro-head"><span class="rubro-n">5</span><span class="rubro-name">Costo total a 3 años</span></div><div class="rubro-chips"><span class="rubro-chip" data-b="bbva" style="--c:#0F7FB3"><i style="background:#1A9FD9"></i>BBVA <b>$355 MIL</b></span><span class="rubro-chip" data-b="invex" style="--c:#A03D1D"><i style="background:#C4502A"></i>Invex <b>$502.5 MIL</b></span><span class="rubro-chip" data-b="banregio" style="--c:#C96C10"><i style="background:#F08A24"></i>Banregio <b>$353.5 MIL</b></span></div></li>
+</ol>
+          <p class="rc-note">Cada rubro se mide contra la cotización más cara en ese rubro: el borde es el monto más alto. Entre más cerca del centro, más barata. Las líneas punteadas marcan el 25%, 50% y 75% de ese monto. BBVA va con contorno punteado, Invex con contorno continuo y Banregio con contorno discontinuo.</p>
+          <p class="rc-note"><strong>Nota de cálculo:</strong> el costo a 3 años suma la aceptación, 3 anualidades de administración y un otorgamiento de poderes, con los montos del cuadro comparativo. Para BBVA se usó su cargo por firma o comparecencia a otros actos ($15,000.00) y para Invex su cargo por instrumento ($2,500.00). No incluye modificaciones, transmisiones, comisiones bancarias, IVA ni actualizaciones por INPC o UDI.</p>
         </div>
       </div>
 
@@ -1547,6 +1586,33 @@
       }
 
     });
+  </script>
+
+  <script>
+    /* Diagrama radial: resalta la cotización del banco señalado */
+    (function () {
+      var caja = document.getElementById('radar-compuesto');
+      if (!caja) return;
+      var botones = caja.querySelectorAll('.legend-btn');
+      var fijo = null;
+      function marcar(b) {
+        if (b) caja.setAttribute('data-focus', b); else caja.removeAttribute('data-focus');
+        botones.forEach(function (x) { x.setAttribute('aria-pressed', x.getAttribute('data-b') === fijo ? 'true' : 'false'); });
+      }
+      botones.forEach(function (btn) {
+        var b = btn.getAttribute('data-b');
+        btn.addEventListener('mouseenter', function () { marcar(b); });
+        btn.addEventListener('mouseleave', function () { marcar(fijo); });
+        btn.addEventListener('focus', function () { marcar(b); });
+        btn.addEventListener('blur', function () { marcar(fijo); });
+        btn.addEventListener('click', function () { fijo = (fijo === b) ? null : b; marcar(fijo); });
+      });
+      caja.querySelectorAll('.rf, .rl').forEach(function (el) {
+        var b = el.getAttribute('data-b');
+        el.addEventListener('mouseenter', function () { marcar(b); });
+        el.addEventListener('mouseleave', function () { marcar(fijo); });
+      });
+    })();
   </script>
 </body>
 </html>

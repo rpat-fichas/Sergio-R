@@ -747,7 +747,7 @@ code.term {
 .btn-limpiar { margin-top: 1rem; width: 100%; background-color: var(--bg-light-gray); border: 1px solid var(--border-color); border-radius: 0.6rem; padding: 0.55rem; font-family: inherit; font-size: 0.8rem; font-weight: 800; color: var(--rpat-navy); cursor: pointer; }
 .filtros-tab { display: none; }
 
-/* Estado contraído: queda una pestaña amarilla vertical a la derecha */
+/* Estado contraído: queda una pestaña vino vertical a la derecha */
 .filtros-contraidos .filtros-head, .filtros-contraidos .filtros-body { display: none; }
 .filtros-contraidos .filtros-tab {
     display: flex;
@@ -1064,3 +1064,5 @@ code.term {
     .radar-legend { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem; }
     .legend-btn { padding: 0.3rem 0.7rem; font-size: 0.78rem; }
 }
+.btn-filtros-movil { color: #ffffff; }
+.btn-filtros-movil .filtros-tab-n { background-color: var(--rpat-wine); color: #ffffff; }
