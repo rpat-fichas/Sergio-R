@@ -1,0 +1,1552 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <script src="../../assets/acceso.js?v=20261210e" data-pagina="ficha" data-ficha="EstructuraCostos"></script>
+  <title>Reporte de Tarifas y Comisiones Fiduciarias | Ramírez Palos & Aréchiga Temores Abogados Corporativos & Propiedad Intelectual</title>
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  
+  <style>
+    /* Reset & Design Tokens */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      /* Paleta Institucional Armonizada */
+      --navy-dark: #003865;
+      --navy-medium: #0E5283;
+      --wine: #6B1D2F;
+      --wine-light: #8b283f;
+      --sky-light: #BDD3E6;
+      --slate-grey: #71889C;
+      --charcoal: #333333;
+      --white: #FFFFFF;
+
+      /* Mapeo funcional */
+      --bg-page: #f4f7fa;
+      --color-primary: var(--navy-dark);
+      --color-border: #d4e0eb;
+      --color-text-main: var(--charcoal);
+      --color-text-muted: var(--slate-grey);
+      --shadow-subtle: 0 4px 20px rgba(0, 56, 101, 0.06);
+      --radius-card: 1.25rem;
+      --radius-sm: 0.65rem;
+      --font-stack: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg-page);
+      color: var(--color-text-main);
+      font-family: var(--font-stack);
+    }
+
+    body {
+      background-color: var(--bg-page);
+      line-height: 1.6;
+      font-size: 15px;
+      overflow-x: hidden;
+      color: var(--color-text-main);
+    }
+
+    /* Screen Locker Modal */
+    #lock-screen {
+      position: fixed;
+      inset: 0;
+      background: radial-gradient(circle at center, rgba(14, 82, 131, 0.94) 0%, rgba(0, 56, 101, 0.98) 100%);
+      z-index: 99999;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      backdrop-filter: blur(8px);
+      transition: opacity 0.35s ease, visibility 0.35s ease;
+    }
+
+    #lock-screen.unlocked {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .lock-box {
+      background: #ffffff;
+      border: 1px solid rgba(189, 211, 230, 0.6);
+      padding: 40px 32px;
+      border-radius: var(--radius-card);
+      max-width: 420px;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 16px 40px rgba(0, 24, 46, 0.35);
+    }
+
+    .lock-box h2 {
+      color: var(--navy-dark);
+      font-weight: 900;
+      font-size: 1.25rem;
+      letter-spacing: -0.01em;
+      margin-top: 14px;
+      margin-bottom: 8px;
+    }
+
+    .lock-box p {
+      color: var(--slate-grey);
+      font-size: 0.86rem;
+      line-height: 1.45;
+      margin-bottom: 22px;
+    }
+
+    .lock-input-group {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .lock-input-group input {
+      width: 100%;
+      padding: 13px 16px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--color-border);
+      background: #f8fbfe;
+      color: var(--charcoal);
+      font-size: 0.95rem;
+      outline: none;
+      transition: all 0.2s ease;
+      font-family: inherit;
+      text-align: center;
+      letter-spacing: 0.05em;
+    }
+
+    .lock-input-group input:focus {
+      border-color: var(--navy-medium);
+      background: #ffffff;
+      box-shadow: 0 0 0 3px rgba(14, 82, 131, 0.12);
+    }
+
+    .lock-input-group button {
+      width: 100%;
+      padding: 13px;
+      background: var(--wine);
+      color: var(--white);
+      border: none;
+      border-radius: var(--radius-sm);
+      font-weight: 800;
+      font-size: 0.88rem;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .lock-input-group button:hover {
+      background-color: var(--wine-light);
+      transform: translateY(-1px);
+    }
+
+    .lock-error {
+      color: #dc2626;
+      font-size: 0.8rem;
+      font-weight: 600;
+      display: none;
+      margin-top: 8px;
+    }
+
+    /* Logo Fallback Architecture */
+    .logo-container {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Cápsula / Tarjeta Blanca de Realce para Logotipos */
+    .logo-badge-card {
+      background-color: #ffffff;
+      padding: 6px 14px;
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0, 24, 46, 0.22);
+      border: 1px solid rgba(189, 211, 230, 0.35);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .logo-badge-card:hover {
+      box-shadow: 0 4px 12px rgba(0, 24, 46, 0.3);
+    }
+
+    .logo-img {
+      display: block;
+      height: 38px;
+      width: auto;
+      object-fit: contain;
+    }
+
+    .nav-logo-only {
+      height: 38px;
+      max-width: 190px;
+    }
+
+    .logo-fallback {
+      display: none;
+      background: linear-gradient(135deg, var(--wine), var(--wine-light));
+      color: var(--white);
+      font-weight: 900;
+      border: 1px solid rgba(189, 211, 230, 0.35);
+      border-radius: 8px;
+      width: 40px;
+      height: 40px;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.95rem;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.18);
+    }
+
+    .footer-logo {
+      padding: 10px 22px;
+    }
+
+    .footer-logo .logo-img {
+      height: 68px;
+      max-width: 320px;
+    }
+
+    .footer-logo .logo-fallback {
+      width: 68px;
+      height: 68px;
+      font-size: 1.4rem;
+    }
+
+    /* Sticky Navigation */
+    .sticky-nav {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background-color: var(--navy-dark);
+      border-bottom: 3px solid var(--navy-medium);
+      padding: 10px 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      backdrop-filter: blur(8px);
+      box-shadow: 0 4px 16px rgba(0, 56, 101, 0.2);
+    }
+
+    .nav-brand {
+      display: flex;
+      align-items: center;
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 18px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--sky-light);
+      text-decoration: none;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      transition: color 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--white);
+    }
+
+    /* Hero Section */
+    .hero-section {
+      background: linear-gradient(145deg, var(--navy-dark) 0%, var(--navy-medium) 100%);
+      color: var(--white);
+      padding: 56px 32px 64px;
+      border-bottom: 1px solid rgba(189, 211, 230, 0.2);
+    }
+
+    .hero-container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .hero-tag {
+      display: inline-block;
+      background: rgba(189, 211, 230, 0.15);
+      color: var(--sky-light);
+      border: 1px solid rgba(189, 211, 230, 0.4);
+      padding: 4px 12px;
+      border-radius: 9999px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+    }
+
+    .hero-title {
+      font-size: 2.15rem;
+      font-weight: 900;
+      line-height: 1.18;
+      letter-spacing: -0.02em;
+      margin-bottom: 16px;
+      max-width: 920px;
+      color: var(--white);
+    }
+
+    .hero-lead {
+      color: var(--sky-light);
+      font-size: 1rem;
+      max-width: 860px;
+      line-height: 1.55;
+      font-weight: 400;
+    }
+
+    .hero-meta-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      margin-top: 28px;
+      padding-top: 20px;
+      border-top: 1px solid rgba(189, 211, 230, 0.2);
+      font-size: 0.8rem;
+      color: var(--sky-light);
+    }
+
+    .hero-meta-item strong {
+      color: var(--white);
+      font-weight: 700;
+    }
+
+    /* Main Container */
+    .main-content {
+      max-width: 1200px;
+      margin: -20px auto 70px;
+      padding: 0 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 36px;
+      position: relative;
+      z-index: 10;
+    }
+
+    /* Base Presentation Card */
+    .card-presentation {
+      background-color: var(--white);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-card);
+      box-shadow: var(--shadow-subtle);
+      padding: 36px 32px;
+      position: relative;
+    }
+
+    .card-index {
+      position: absolute;
+      top: 28px;
+      right: 32px;
+      font-size: 0.74rem;
+      font-weight: 900;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--slate-grey);
+      opacity: 0.85;
+      pointer-events: none;
+    }
+
+    .section-title-wrap {
+      margin-bottom: 24px;
+    }
+
+    .section-title {
+      font-size: 1.45rem;
+      font-weight: 900;
+      color: var(--navy-dark);
+      letter-spacing: -0.02em;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .section-title::before {
+      content: '';
+      display: inline-block;
+      width: 5px;
+      height: 22px;
+      background: var(--wine);
+      border-radius: 3px;
+    }
+
+    .section-subtitle {
+      font-size: 0.9rem;
+      color: var(--slate-grey);
+      margin-top: 6px;
+      margin-left: 17px;
+      line-height: 1.5;
+    }
+
+    /* Bank Detail Cards & Accordion */
+    .bank-card {
+      background: #fdfefe;
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-sm);
+      margin-top: 18px;
+      box-shadow: 0 2px 8px rgba(0, 56, 101, 0.02);
+      overflow: hidden;
+      transition: all 0.25s ease;
+    }
+
+    .bank-card.open {
+      border-color: #b5cbe0;
+      box-shadow: 0 6px 18px rgba(0, 56, 101, 0.07);
+    }
+
+    .bank-card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 24px;
+      background: #ffffff;
+      cursor: pointer;
+      user-select: none;
+      transition: background-color 0.2s ease;
+    }
+
+    .bank-card-header:hover {
+      background-color: #f7fbff;
+    }
+
+    .bank-header-meta {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .accordion-chevron {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: #eef4f9;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--navy-dark);
+      transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), background-color 0.2s ease;
+      flex-shrink: 0;
+    }
+
+    .bank-card.open .accordion-chevron {
+      transform: rotate(180deg);
+      background-color: var(--wine);
+      color: #ffffff;
+    }
+
+    .bank-card-title {
+      font-size: 1.15rem;
+      font-weight: 900;
+      color: var(--navy-dark);
+    }
+
+    .bank-card-sub {
+      font-size: 0.82rem;
+      color: var(--slate-grey);
+      font-weight: 500;
+      margin-top: 2px;
+    }
+
+    .bank-badge {
+      font-size: 0.7rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      background: #eef4f9;
+      border: 1px solid var(--sky-light);
+      border-radius: 999px;
+      color: var(--navy-medium);
+      white-space: nowrap;
+    }
+
+    /* Contenido acordeón */
+    .bank-card-body {
+      display: none;
+      padding: 22px 24px;
+      border-top: 1px solid #ebf2f7;
+      background: #fafcfe;
+    }
+
+    .bank-card.open .bank-card-body {
+      display: block;
+    }
+
+    /* Subtarjetas modulares internas con layout adaptativo */
+    .subcard-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+      gap: 16px;
+      width: 100%;
+    }
+
+    .subcard-item {
+      background: #ffffff;
+      border: 1px solid var(--color-border);
+      border-radius: 8px;
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 1px 4px rgba(0, 56, 101, 0.02);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+      min-width: 0;
+    }
+
+    .subcard-item:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 10px rgba(0, 56, 101, 0.05);
+    }
+
+    .subcard-full {
+      grid-column: 1 / -1;
+    }
+
+    .subcard-header {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid #edf2f7;
+    }
+
+    .subcard-indicator {
+      width: 4px;
+      height: 14px;
+      background: var(--navy-medium);
+      border-radius: 2px;
+    }
+
+    .subcard-indicator.accent {
+      background: var(--wine);
+    }
+
+    .subcard-title {
+      font-size: 0.85rem;
+      font-weight: 800;
+      color: var(--navy-dark);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .subcard-content {
+      font-size: 0.84rem;
+      color: var(--charcoal);
+      line-height: 1.5;
+    }
+
+    .subcard-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .subcard-list li {
+      position: relative;
+      padding-left: 14px;
+    }
+
+    .subcard-list li::before {
+      content: '•';
+      position: absolute;
+      left: 0;
+      color: var(--navy-medium);
+      font-weight: bold;
+    }
+
+    .highlight-pill {
+      display: inline-block;
+      font-weight: 800;
+      color: var(--wine);
+    }
+
+    .note-inline {
+      display: block;
+      margin-top: 4px;
+      font-size: 0.76rem;
+      color: var(--slate-grey);
+      font-style: italic;
+    }
+
+    /* Callout final de sección */
+    .final-statement-box {
+      margin-top: 24px;
+      background: #f8fbfe;
+      border: 1px solid var(--color-border);
+      border-left: 4px solid var(--navy-medium);
+      border-radius: 6px;
+      padding: 16px 20px;
+      font-size: 0.82rem;
+      color: var(--charcoal);
+      line-height: 1.5;
+    }
+
+    /* Tabla Comparativa */
+    .table-responsive {
+      overflow-x: auto;
+      margin-top: 20px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--color-border);
+      background: var(--white);
+    }
+
+    .technical-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.83rem;
+    }
+
+    .technical-table th, .technical-table td {
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--color-border);
+      vertical-align: top;
+    }
+
+    .technical-table th {
+      background-color: #f0f5fa;
+      color: var(--navy-dark);
+      font-weight: 800;
+      text-transform: uppercase;
+      font-size: 0.72rem;
+      letter-spacing: 0.05em;
+    }
+
+    .technical-table tbody tr:hover {
+      background-color: #f8fbfe;
+    }
+
+    .technical-table .concept-col {
+      font-weight: 700;
+      color: var(--navy-dark);
+      background-color: var(--white);
+      min-width: 200px;
+    }
+
+    /* Radar / Radial Chart Styling */
+    .radial-chart-container {
+      margin-top: 32px;
+      background: #ffffff;
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-sm);
+      padding: 24px;
+      box-shadow: 0 2px 10px rgba(0, 56, 101, 0.03);
+    }
+
+    .radial-chart-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 20px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid #ebf2f7;
+    }
+
+    .radial-chart-title {
+      font-size: 1.05rem;
+      font-weight: 900;
+      color: var(--navy-dark);
+      letter-spacing: -0.01em;
+    }
+
+    .radial-chart-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .legend-color-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 3px;
+    }
+
+    .radar-wrapper {
+      position: relative;
+      width: 100%;
+      max-width: 600px;
+      margin: 0 auto;
+      aspect-ratio: 1 / 1;
+    }
+
+    .radar-svg {
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+    }
+
+    .radar-axis-label {
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 800;
+      fill: var(--navy-dark);
+      text-anchor: middle;
+      letter-spacing: 0.02em;
+    }
+
+    .radar-grid-val {
+      font-family: inherit;
+      font-size: 9px;
+      font-weight: 700;
+      fill: #8ea7be;
+      text-anchor: middle;
+    }
+
+    .radar-grid-line {
+      fill: none;
+      stroke: #dbe7f2;
+      stroke-width: 1;
+      stroke-dasharray: 3 3;
+    }
+
+    .radar-spoke {
+      stroke: #cbdbee;
+      stroke-width: 1;
+    }
+
+    .radar-polygon {
+      fill-opacity: 0.22;
+      stroke-width: 2.2;
+      transition: fill-opacity 0.2s ease, stroke-width 0.2s ease;
+    }
+
+    .radar-polygon:hover {
+      fill-opacity: 0.45;
+      stroke-width: 3.2;
+    }
+
+    .radar-point {
+      stroke-width: 2;
+      stroke: #ffffff;
+      cursor: pointer;
+      transition: r 0.2s ease;
+    }
+
+    .radar-point:hover {
+      r: 6;
+    }
+
+    .radar-tooltip {
+      font-family: inherit;
+      font-size: 9.5px;
+      font-weight: 800;
+      fill: #1f2937;
+    }
+
+    /* Footer Section */
+    .site-footer {
+      background-color: var(--navy-dark);
+      color: var(--white);
+      padding: 50px 32px 36px;
+      border-top: 3px solid var(--navy-medium);
+      margin-top: 60px;
+    }
+
+    .footer-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 30px;
+    }
+
+    .footer-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      border-bottom: 1px solid rgba(189, 211, 230, 0.2);
+      padding-bottom: 24px;
+    }
+
+    .footer-signature {
+      text-align: right;
+    }
+
+    .signature-label {
+      font-size: 0.72rem;
+      color: var(--sky-light);
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .signature-name {
+      font-size: 1.15rem;
+      font-weight: 900;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--white);
+    }
+
+    .footer-legal {
+      font-size: 0.74rem;
+      line-height: 1.6;
+      color: var(--sky-light);
+      max-width: 980px;
+      text-align: justify;
+    }
+
+    .footer-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.75rem;
+      color: var(--slate-grey);
+      padding-top: 20px;
+      border-top: 1px solid rgba(189, 211, 230, 0.12);
+      letter-spacing: 0.05em;
+    }
+
+    /* Responsive Adjustments */
+    @media (max-width: 768px) {
+      .sticky-nav { padding: 10px 16px; }
+      .nav-links { gap: 14px; }
+      .nav-links a { font-size: 0.74rem; }
+      .hero-section { padding: 36px 16px; }
+      .hero-title { font-size: 1.55rem; }
+      .main-content { padding: 0 14px; margin-top: -14px; }
+      .card-presentation { padding: 24px 18px; }
+      .card-index { top: 18px; right: 18px; font-size: 0.68rem; }
+      .bank-card-header { padding: 16px; }
+      .bank-card-body { padding: 16px; }
+      .footer-top { flex-direction: column; align-items: flex-start; }
+      .footer-signature { text-align: left; }
+    }
+    /* Ajustes del portal */
+    html, body { overflow-x: hidden; overflow-x: clip; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+    section[id], div[id] { scroll-margin-top: 90px; }
+    .sticky-nav { gap: 16px; }
+    .nav-links { flex: 1 1 auto; min-width: 0; justify-content: flex-end; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+    .nav-links::-webkit-scrollbar { display: none; }
+    .nav-links li { flex: 0 0 auto; white-space: nowrap; }
+    .nav-links a.nav-back { color: var(--white); font-weight: 800; }
+    @media (max-width: 1100px) { .nav-links { justify-content: flex-start; } .nav-links li:first-child { margin-left: auto; } }
+  </style>
+</head>
+<body>
+
+  <!-- NAVEGACIÓN SUPERIOR FIJA -->
+  <nav class="sticky-nav">
+    <a href="../../" class="nav-brand" aria-label="Volver al portal">
+      <div class="logo-badge-card">
+        <div class="logo-container" title="Ramírez Palos & Aréchiga Temores Abogados Corporativos & Propiedad Intelectual">
+          <img src="../../assets/logo-rpat.png" alt="Ramírez Palos & Aréchiga Temores" class="logo-img nav-logo-only" onerror="this.style.display=\'none\'; this.nextElementSibling.style.display=\'inline-flex\';">
+          <div class="logo-fallback">RPAT</div>
+        </div>
+      </div>
+    </a>
+    <ul class="nav-links">
+      <li><a href="../../" class="nav-back">← Portal</a></li>
+      <li><a href="#seccion-01">1. Desglose de Costos</a></li>
+      <li><a href="#banco-bbva">BBVA (Aceites NSN)</a></li>
+      <li><a href="#banco-invex">INVEX (Integradora RVS)</a></li>
+      <li><a href="#banco-banregio">Banregio (Grupo Roux)</a></li>
+      <li><a href="#seccion-02">2. Cuadro Comparativo</a></li>
+      <li><a href="#diagrama-radial">Diagrama Radial</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO TÉCNICO -->
+  <header class="hero-section">
+    <div class="hero-container">
+      <div class="hero-tag">Análisis Comparativo Financiero</div>
+      <h1 class="hero-title">Reporte de Tarifas y Comisiones Fiduciarias</h1>
+      <p class="hero-lead">
+        Revisión objetiva e individualizada de los esquemas tarifarios, honorarios fiduciarios y condiciones contractuales cotizadas por BBVA México, Banco INVEX y Banregio para su correspondiente asignación corporativa y patrimonial.
+      </p>
+      <div class="hero-meta-strip">
+        <div class="hero-meta-item">Fecha de Emisión: <strong>Noviembre 2026</strong></div>
+        <div class="hero-meta-item">Plaza: <strong>Guadalajara, Jal. / Monterrey, N.L.</strong></div>
+        <div class="hero-meta-item">Firma Emisora: <strong>Ramírez Palos & Aréchiga Temores Abogados Corporativos & Propiedad Intelectual</strong></div>
+        <div class="hero-meta-item">Estatus: <strong>Cotizaciones Base Vigentes</strong></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- CUERPO PRINCIPAL -->
+  <main class="main-content">
+
+    <!-- SECCIÓN 1: DESGLOSE DE COSTOS POR BANCO / SOCIEDAD -->
+    <section id="seccion-01" class="card-presentation">
+      <span class="card-index">SECCIÓN 1</span>
+      <div class="section-title-wrap">
+        <h2 class="section-title">1. Desglose de Costos por Banco / Sociedad</h2>
+        <p class="section-subtitle">
+          Esta sección sintetiza exclusivamente las tarifas, comisiones y condiciones económicas estipuladas en cada una de las propuestas fiduciarias analizadas. La identificación precisa de los compromisos financieros fijos y variables asociados a cada contrato fiduciario y entidad asignada constituye un elemento indispensable para el análisis de los costos derivados de la gestión patrimonial, por lo que los datos expuestos se presentan de forma puramente objetiva, omitiendo juicios de valor, recomendaciones de selección o dictámenes.
+        </p>
+      </div>
+
+      <div style="display: flex; justify-content: flex-end; gap: 10px; margin-bottom: 14px;">
+        <button type="button" id="btn-toggle-all" style="background: none; border: 1px solid var(--color-border); padding: 6px 14px; border-radius: 6px; font-size: 0.78rem; font-weight: 700; color: var(--navy-medium); cursor: pointer; transition: all 0.2s;">
+          Colapsar Todas las Tarjetas
+        </button>
+      </div>
+
+      <!-- 1.1 BBVA MÉXICO -->
+      <div id="banco-bbva" class="bank-card open">
+        <div class="bank-card-header" onclick="toggleAccordion('banco-bbva')">
+          <div>
+            <h3 class="bank-card-title">1.1. BBVA México, S.A. &mdash; Aceites NSN</h3>
+            <div class="bank-card-sub">Sociedad Asignada: <strong>Aceites NSN</strong> | Propuesta: Control Accionario con Pago de Dividendos | Titular: Max Aréchiga</div>
+          </div>
+          <div class="bank-header-meta">
+            <span class="bank-badge">Aceites NSN</span>
+            <div class="accordion-chevron">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </div>
+          </div>
+        </div>
+
+        <div class="bank-card-body">
+          <div class="subcard-grid">
+            <!-- Subtarjeta 1: Entidad / Asignación -->
+            <div class="subcard-item subcard-full" style="border-left: 4px solid var(--navy-medium); background: #fdfefe;">
+              <div class="subcard-header">
+                <span class="subcard-indicator accent"></span>
+                <span class="subcard-title" style="font-size: 0.88rem; color: var(--wine);">PUNTO DE ASIGNACIÓN SOCIETARIA: ACEITES NSN</span>
+              </div>
+              <div class="subcard-content">
+                <div style="margin-bottom: 4px;"><strong>Sociedad Operativa Asignada:</strong> <span class="highlight-pill" style="font-size: 0.95rem;">Aceites NSN</span></div>
+                <div><strong>Institución Fiduciaria:</strong> BBVA México, S.A., Institución de Banca Múltiple, Grupo Financiero BBVA México.</div>
+                <div><strong>Finalidad Contractual:</strong> Fideicomiso de Control Accionario con Pago de Dividendos; tenencia de partes sociales de la sociedad <strong>Aceites NSN</strong>.</div>
+              </div>
+            </div>
+
+            <!-- Subtarjeta 2: Cargos Fijos -->
+            <div class="subcard-item">
+              <div class="subcard-header">
+                <span class="subcard-indicator accent"></span>
+                <span class="subcard-title">Cargos Fijos Base</span>
+              </div>
+              <div class="subcard-content">
+                <ul class="subcard-list">
+                  <li>
+                    <strong>Aceptación del cargo:</strong> <span class="highlight-pill">$40,000.00 M.N. (+ IVA)</span>, pago único a la firma del contrato.
+                  </li>
+                  <li>
+                    <strong>Administración anual:</strong> <span class="highlight-pill">$100,000.00 M.N. (+ IVA)</span>, cobrados por anualidades anticipadas.
+                  </li>
+                  <li>
+                    <strong>Saldo mínimo / Banca en línea / Tokens:</strong> No se cotizan comisiones fijas directas ni cobros de apertura dentro de la propuesta fiduciaria, toda vez que se exige como requisito documental previo contar con número de cliente y cuenta de cheques activa en BBVA México.
+                  </li>
+                </ul>
+              </div>
+            </div>
+
+            <!-- Subtarjeta 3: Transferencias -->
+            <div class="subcard-item">
+              <div class="subcard-header">
+                <span class="subcard-indicator"></span>
+                <span class="subcard-title">Transferencias y Operativa Bancaria</span>
+              </div>
+              <div class="subcard-content">
+                <ul class="subcard-list">
+                  <li>
+                    <strong>Transferencias locales:</strong> No se especifica tarifa individual en la propuesta; los cargos operativos de servicios bancarios se sujetan a la operativa general o a los gastos derivados del patrimonio.
+                  </li>
+                  <li>
+                    <strong>Transferencias internacionales (SWIFT):</strong> No se especifican tarifas explícitas en el documento propuesta.
+                  </li>
+                </ul>
+              </div>
+            </div>
+
+            <!-- Subtarjeta 4: Otros Cargos Operativos -->
+            <div class="subcard-item">
+              <div class="subcard-header">
+                <span class="subcard-indicator"></span>
+                <span class="subcard-title">Otros Cargos Operativos</span>
+              </div>
+              <div class="subcard-content">
+                <ul class="subcard-list">
+                  <li>
+                    <strong>Convenios Modificatorios:</strong> Mínimo <span class="highlight-pill">$25,000.00 M.N. (+ IVA)</span> a la firma.
+                    <span class="note-inline">Nota técnica: El documento fuente presenta una discrepancia original al indicar $25,000.00 M.N. en número y "Veintiséis mil pesos 00/100 Moneda Nacional" en letra.</span>
+                  </li>
+                  <li>
+                    <strong>Firma o comparecencia a otros actos:</strong> <span class="highlight-pill">$15,000.00 M.N. (+ IVA)</span> por evento a la firma (otorgamiento de poderes, firma de contratos de fideicomisos de proyecto, escrituras públicas).
+                  </li>
+                  <li>
+                    <strong>Gastos directos por cuenta del patrimonio:</strong> Honorarios de abogados, notarios, auditores, fiscalistas, valuadores, viáticos, y desahogo de trámites ante instancias administrativas o jurisdiccionales (cobro según costo real).
+                  </li>
+                </ul>
+              </div>
+            </div>
+
+            <!-- Subtarjeta 5: Actualización y Vigencia -->
+            <div class="subcard-item">
+              <div class="subcard-header">
+                <span class="subcard-indicator"></span>
+                <span class="subcard-title">Actualización y Vigencia</span>
+              </div>
+              <div class="subcard-content">
+                <ul class="subcard-list">
+                  <li>
+                    <strong>Mecanismo de ajuste:</strong> Actualización anual durante el mes de enero a discreción del Fiduciario tomando como referencia el Índice Nacional de Precios al Consumidor (INPC).
+                  </li>
+                  <li>
+                    <strong>Vigencia de cotización:</strong> 30 días calendario a partir de su recepción.
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 1.2 BANCO INVEX -->
+      <div id="banco-invex" class="bank-card open">
+        <div class="bank-card-header" onclick="toggleAccordion('banco-invex')">
+          <div>
+            <h3 class="bank-card-title">1.2. Banco INVEX, S.A. &mdash; Integradora RVS</h3>
+            <div class="bank-card-sub">Sociedad Asignada: <strong>Integradora RVS, S.A. de C.V.</strong> | Propuesta: Fideicomiso | Titular: Salvador Villalobos Sánchez</div>
+          </div>
+          <div class="bank-header-meta">
+            <span class="bank-badge">Integradora RVS</span>
+            <div class="accordion-chevron">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </div>
+          </div>
+        </div>
+
+        <div class="bank-card-body">
+          <div class="subcard-grid">
+            <!-- Subtarjeta 1: Entidad / Asignación -->
+            <div class="subcard-item subcard-full" style="border-left: 4px solid var(--navy-medium); background: #fdfefe;">
+              <div class="subcard-header">
+                <span class="subcard-indicator accent"></span>
+                <span class="subcard-title" style="font-size: 0.88rem; color: var(--wine);">PUNTO DE ASIGNACIÓN SOCIETARIA: INTEGRADORA RVS</span>
+              </div>
+              <div class="subcard-content">
+                <div style="margin-bottom: 4px;"><strong>Sociedad Asignada:</strong> <span class="highlight-pill" style="font-size: 0.95rem;">Integradora RVS, S.A. de C.V.</span></div>
+                <div><strong>Institución Fiduciaria:</strong> Banco INVEX, S.A., INVEX Grupo Financiero.</div>
+                <div><strong>Finalidad Contractual:</strong> Propiedad fiduciaria y custodia de acciones representativas del capital social de la sociedad <strong>Integradora RVS, S.A. de C.V.</strong></div>
+              </div>
+            </div>
+
+            <!-- Subtarjeta 2: Cargos Fijos -->
+            <div class="subcard-item">
+              <div class="subcard-header">
+                <span class="subcard-indicator accent"></span>
+                <span class="subcard-title">Cargos Fijos Base</span>
+              </div>
+              <div class="subcard-content">
+                <ul class="subcard-list">
+                  <li>
+                    <strong>Aceptación del cargo:</strong> <span class="highlight-pill">$50,000.00 M.N. (+ IVA)</span>, al aceptar la propuesta comercial.
+                  </li>
+                  <li>
+                    <strong>Administración anual:</strong> <span class="highlight-pill">$150,000.00 M.N. (+ IVA)</span>, a la firma del contrato y en cada aniversario.
+                  </li>
+                  <li>
+                    <strong>Saldo mínimo / Banca en línea / Tokens:</strong> No se señalan comisiones explícitas de banca electrónica ni saldos promedios requeridos en la tabla estandarizada de honorarios.
+                  </li>
+                </ul>
+              </div>
+            </div>
+
+            <!-- Subtarjeta 3: Transferencias -->
+            <div class="subcard-item">
+              <div class="subcard-header">
+                <span class="subcard-indicator"></span>
+                <span class="subcard-title">Transferencias y Operativa Bancaria</span>
+              </div>
+              <div class="subcard-content">
+                <ul class="subcard-list">
+                  <li>
+                    <strong>Transferencias locales:</strong> No se especifican tarifas por operación individual; los gastos bancarios directos se cargan al patrimonio fideicomitido o directamente a los fideicomitentes.
+                  </li>
+                  <li>
+                    <strong>Transferencias internacionales (SWIFT):</strong> No se especifica tarifa explícita en el documento.
+                  </li>
+                </ul>
+              </div>
+            </div>
+
+            <!-- Subtarjeta 4: Otros Cargos Operativos -->
+            <div class="subcard-item">
+              <div class="subcard-header">
+                <span class="subcard-indicator"></span>
+                <span class="subcard-title">Otros Cargos Operativos</span>
+              </div>
+              <div class="subcard-content">
+                <ul class="subcard-list">
+                  <li>
+                    <strong>Por instrumento público o privado:</strong> <span class="highlight-pill">$2,500.00 M.N. (+ IVA)</span> a la firma del documento.
+                  </li>
+                  <li>
+                    <strong>Por modificación al contrato:</strong> <span class="highlight-pill">$5,000.00 M.N. (+ IVA)</span> al ejecutar el cambio.
+                  </li>
+                  <li>
+                    <strong>Actos adicionales no contemplados:</strong> <span class="highlight-pill">$2,500.00 M.N. (+ IVA)</span> según cada caso.
+                  </li>
+                  <li>
+                    <strong>Transmisión o reversión por Unidad Privativa:</strong> <span class="highlight-pill">$3,500.00 M.N. (+ IVA)</span> a la firma.
+                    <span class="note-inline">Nota técnica: Aunque la propuesta versa sobre tenencia accionaria, la cotización oficial de INVEX incluye este concepto de su esquema estandarizado de honorarios.</span>
+                  </li>
+                  <li>
+                    <strong>Gastos directos del patrimonio:</strong> Gastos bancarios, viajes, viáticos, notariales e impuestos.
+                  </li>
+                </ul>
+              </div>
+            </div>
+
+            <!-- Subtarjeta 5: Actualización -->
+            <div class="subcard-item">
+              <div class="subcard-header">
+                <span class="subcard-indicator"></span>
+                <span class="subcard-title">Criterio de Actualización</span>
+              </div>
+              <div class="subcard-content">
+                <ul class="subcard-list">
+                  <li>
+                    <strong>Indexación anual:</strong> Actualización anual de los honorarios con base en la variación de las Unidades de Inversión (UDI) publicadas por el Banco de México en el Diario Oficial de la Federación.
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 1.3 BANREGIO -->
+      <div id="banco-banregio" class="bank-card open">
+        <div class="bank-card-header" onclick="toggleAccordion('banco-banregio')">
+          <div>
+            <h3 class="bank-card-title">1.3. Banco Regional, S.A. / Banregio &mdash; Grupo Francomexicano Roux</h3>
+            <div class="bank-card-sub">Sociedad Asignada: <strong>Grupo Francomexicano Roux</strong> | Propuesta: Fideicomiso Patrimonial y Control Accionario | Titular: María del Socorro Díaz Mercenario</div>
+          </div>
+          <div class="bank-header-meta">
+            <span class="bank-badge">Grupo Roux</span>
+            <div class="accordion-chevron">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </div>
+          </div>
+        </div>
+
+        <div class="bank-card-body">
+          <div class="subcard-grid">
+            <!-- Subtarjeta 1: Entidad / Asignación -->
+            <div class="subcard-item subcard-full" style="border-left: 4px solid var(--navy-medium); background: #fdfefe;">
+              <div class="subcard-header">
+                <span class="subcard-indicator accent"></span>
+                <span class="subcard-title" style="font-size: 0.88rem; color: var(--wine);">PUNTO DE ASIGNACIÓN SOCIETARIA: GRUPO FRANCOMEXICANO ROUX</span>
+              </div>
+              <div class="subcard-content">
+                <div style="margin-bottom: 4px;"><strong>Sociedad / Grupo Asignado:</strong> <span class="highlight-pill" style="font-size: 0.95rem;">Grupo Francomexicano Roux</span></div>
+                <div><strong>Institución Fiduciaria:</strong> Banco Regional, S.A., Institución de Banca Múltiple, Banregio Grupo Financiero.</div>
+                <div><strong>Finalidad Contractual:</strong> Fideicomiso Patrimonial y Control Accionario de <strong>Grupo Francomexicano Roux</strong>; patrimonio integrado por recursos monetarios y acciones.</div>
+              </div>
+            </div>
+
+            <!-- Subtarjeta 2: Cargos Fijos -->
+            <div class="subcard-item">
+              <div class="subcard-header">
+                <span class="subcard-indicator accent"></span>
+                <span class="subcard-title">Cargos Fijos Base</span>
+              </div>
+              <div class="subcard-content">
+                <ul class="subcard-list">
+                  <li>
+                    <strong>Estudio, estructuración y aceptación:</strong> <span class="highlight-pill">$50,000.00 M.N. (+ IVA)</span>, pago único a la firma del contrato.
+                  </li>
+                  <li>
+                    <strong>Administración del Fideicomiso:</strong> <span class="highlight-pill">$100,000.00 M.N. (+ IVA)</span> anuales, pagaderos por anualidades adelantadas.
+                  </li>
+                  <li>
+                    <strong>Cuentas operativas internas:</strong> Incluye apertura de cuenta concentradora e integradora y subcuentas operativas en Banregio sin exigencia de saldo promedio mínimo fijado en monto.
+                  </li>
+                  <li>
+                    <strong>Subcuentas fuera de Banregio:</strong> Apertura: <span class="highlight-pill">$5,000.00 M.N. (+ IVA)</span> cada una; y honorario anual recurrente: <span class="highlight-pill">$24,000.00 M.N. (+ IVA)</span> adelantados por cada subcuenta externa.
+                  </li>
+                </ul>
+              </div>
+            </div>
+
+            <!-- Subtarjeta 3: Transferencias -->
+            <div class="subcard-item">
+              <div class="subcard-header">
+                <span class="subcard-indicator"></span>
+                <span class="subcard-title">Transferencias y Operativa Bancaria</span>
+              </div>
+              <div class="subcard-content">
+                <ul class="subcard-list">
+                  <li>
+                    <strong>Transferencias locales / SPEI / Cheques:</strong> Se aplicarán las comisiones que Banco Regional, S.A. tenga vigentes al momento de solicitar los servicios.
+                  </li>
+                  <li>
+                    <strong>Transferencias internacionales (SWIFT):</strong> Sujetas a las comisiones bancarias vigentes en Banco Regional, S.A. al momento de la solicitud.
+                  </li>
+                </ul>
+              </div>
+            </div>
+
+            <!-- Subtarjeta 4: Otros Cargos Operativos -->
+            <div class="subcard-item">
+              <div class="subcard-header">
+                <span class="subcard-indicator"></span>
+                <span class="subcard-title">Otros Cargos Operativos</span>
+              </div>
+              <div class="subcard-content">
+                <ul class="subcard-list">
+                  <li>
+                    <strong>Banca electrónica y Tokens:</strong> Comisiones vigentes de Banco Regional, S.A. al momento del requerimiento (dotación/reemplazo).
+                  </li>
+                  <li>
+                    <strong>Otorgamiento de poderes:</strong> <span class="highlight-pill">$3,500.00 M.N. (+ IVA)</span> a la firma del acto respectivo.
+                  </li>
+                  <li>
+                    <strong>Firma de otros contratos o convenios:</strong> <span class="highlight-pill">$10,000.00 M.N. (+ IVA)</span> por cada ocasión requerida (público o privado).
+                  </li>
+                  <li>
+                    <strong>Modificaciones al fideicomiso:</strong> <span class="highlight-pill">$20,000.00 M.N. (+ IVA)</span> por convenio modificatorio (con reserva de incremento en anualidad si aumentan responsabilidades).
+                  </li>
+                  <li>
+                    <strong>Recargo por litigio:</strong> En caso de demanda al Fiduciario sin negligencia, obligación de sacarlo en paz y a salvo y aumento automático del <strong>50%</strong> en administración y/o subcuentas.
+                  </li>
+                </ul>
+              </div>
+            </div>
+
+            <!-- Subtarjeta 5: Actualización y Vigencia -->
+            <div class="subcard-item">
+              <div class="subcard-header">
+                <span class="subcard-indicator"></span>
+                <span class="subcard-title">Actualización y Vigencia</span>
+              </div>
+              <div class="subcard-content">
+                <ul class="subcard-list">
+                  <li>
+                    <strong>Mecanismo de ajuste:</strong> Actualización anual en la misma proporción del incremento del Índice Nacional de Precios al Consumidor (INPC) publicado por el INEGI.
+                  </li>
+                  <li>
+                    <strong>Vigencia de cotización:</strong> 30 días naturales.
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="final-statement-box">
+        Una vez detallada la estructura tarifaria e individualizada por entidad emisora, las condiciones económicas fijas y variables se consolidan sintéticamente en el siguiente cuadro comparativo matricial.
+      </div>
+    </section>
+
+    <!-- SECCIÓN 2: CUADRO COMPARATIVO DE TARIFAS -->
+    <section id="seccion-02" class="card-presentation">
+      <span class="card-index">SECCIÓN 2</span>
+      <div class="section-title-wrap">
+        <h2 class="section-title">2. Cuadro Comparativo de Tarifas</h2>
+        <p class="section-subtitle">
+          El siguiente cuadro comparativo matricial sintetiza y contrasta las estructuras tarifarias fijas y variables de cada una de las tres instituciones fiduciarias evaluadas, ofreciendo un mapa consolidado para la extracción rápida de los parámetros económicos del análisis.
+        </p>
+      </div>
+
+      <div class="table-responsive">
+        <table class="technical-table">
+          <thead>
+            <tr>
+              <th class="concept-col">Concepto de Costo</th>
+              <th>BBVA México, S.A.<br><span style="font-size:0.75rem; font-weight:800; color:var(--wine); text-transform:none;">[Aceites NSN]</span><br><span style="font-size:0.7rem; font-weight:normal; text-transform:none;">(Control Accionario)</span></th>
+              <th>Banco INVEX, S.A.<br><span style="font-size:0.75rem; font-weight:800; color:var(--wine); text-transform:none;">[Integradora RVS]</span><br><span style="font-size:0.7rem; font-weight:normal; text-transform:none;">(Propiedad Fiduciaria Acciones)</span></th>
+              <th>Banco Regional, S.A. / Banregio<br><span style="font-size:0.75rem; font-weight:800; color:var(--wine); text-transform:none;">[Grupo Francomexicano Roux]</span><br><span style="font-size:0.7rem; font-weight:normal; text-transform:none;">(Patrimonial y Control Accionario)</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="concept-col">Sociedad Asignada</td>
+              <td><strong style="color:var(--wine);">Aceites NSN</strong></td>
+              <td><strong style="color:var(--wine);">Integradora RVS, S.A. de C.V.</strong></td>
+              <td><strong style="color:var(--wine);">Grupo Francomexicano Roux</strong></td>
+            </tr>
+            <tr>
+              <td class="concept-col">Aceptación / Estructuración (Pago único)</td>
+              <td>$40,000.00 M.N. (+ IVA)</td>
+              <td>$50,000.00 M.N. (+ IVA)</td>
+              <td>$50,000.00 M.N. (+ IVA)</td>
+            </tr>
+            <tr>
+              <td class="concept-col">Mantenimiento periódico (Administración Anual)</td>
+              <td>$100,000.00 M.N. (+ IVA)<br><span style="font-size:0.75rem; color:var(--slate-grey);">(Anualidad anticipada)</span></td>
+              <td>$150,000.00 M.N. (+ IVA)<br><span style="font-size:0.75rem; color:var(--slate-grey);">(A la firma y en cada aniversario)</span></td>
+              <td>$100,000.00 M.N. (+ IVA)<br><span style="font-size:0.75rem; color:var(--slate-grey);">(Anualidad adelantada)</span></td>
+            </tr>
+            <tr>
+              <td class="concept-col">Saldo mínimo requerido</td>
+              <td>No especificado en propuesta (requiere cuenta de cheques previa)</td>
+              <td>No especificado en propuesta comercial</td>
+              <td>Apertura obligatoria de cuenta concentradora en Banregio (sin saldo promedio mínimo fijado en monto)</td>
+            </tr>
+            <tr>
+              <td class="concept-col">Banca en línea / Tokens</td>
+              <td>No especificado en propuesta fiduciaria</td>
+              <td>Gastos bancarios directos por cuenta del patrimonio o fideicomitentes</td>
+              <td>Comisiones vigentes en Banco Regional, S.A. al momento del servicio</td>
+            </tr>
+            <tr>
+              <td class="concept-col">Transferencias locales (envío / recepción)</td>
+              <td>No especificado explícitamente en propuesta</td>
+              <td>Gastos bancarios directos por cuenta del patrimonio o fideicomitentes</td>
+              <td>Comisiones vigentes en Banco Regional, S.A. (SPEI / cheques)</td>
+            </tr>
+            <tr>
+              <td class="concept-col">Transferencias intl. (envío / recepción)</td>
+              <td>No especificado explícitamente en propuesta</td>
+              <td>Gastos bancarios directos por cuenta del patrimonio o fideicomitentes</td>
+              <td>Comisiones vigentes en Banco Regional, S.A. al momento de la solicitud</td>
+            </tr>
+            <tr>
+              <td class="concept-col">Modificaciones al contrato</td>
+              <td>$25,000.00 M.N. (+ IVA) (mínimo)*</td>
+              <td>$5,000.00 M.N. (+ IVA)</td>
+              <td>$20,000.00 M.N. (+ IVA)</td>
+            </tr>
+            <tr>
+              <td class="concept-col">Otorgamiento de Poderes / Comparecencias</td>
+              <td>$15,000.00 M.N. (+ IVA)<br><span style="font-size:0.72rem; color:var(--slate-grey);">(Firma/comparecencia a otros actos o poderes)</span></td>
+              <td>$2,500.00 M.N. (+ IVA)<br><span style="font-size:0.72rem; color:var(--slate-grey);">(Por instrumento público/privado o acto adicional)</span></td>
+              <td>$3,500.00 M.N. (+ IVA) (Poderes)<br>$10,000.00 M.N. (+ IVA) (Firma de otros contratos o convenios)</td>
+            </tr>
+            <tr>
+              <td class="concept-col">Criterio de actualización anual</td>
+              <td>INPC (Enero)</td>
+              <td>Variación de la UDI (Banxico / DOF)</td>
+              <td>INPC (INEGI)</td>
+            </tr>
+            <tr>
+              <td class="concept-col">Impuesto aplicable</td>
+              <td>Todos los importes son más IVA</td>
+              <td>Todos los importes son más IVA</td>
+              <td>Todos los importes son más IVA</td>
+            </tr>
+            <tr>
+              <td class="concept-col">Otros costos relevantes</td>
+              <td>Gastos directos por cuenta del patrimonio (abogados, notarios, viáticos, trámites).<br><span style="font-size:0.72rem; color:var(--wine); font-weight:700;">*Discrepancia en texto: $25,000.00 vs Veintiséis mil pesos.</span></td>
+              <td>$3,500.00 M.N. (+ IVA) por transmisión/reversión por Unidad Privativa. Gastos directos por cuenta del patrimonio.</td>
+              <td>Subcuentas fuera de Banregio: $5,000.00 M.N. (+ IVA) apertura / $24,000.00 M.N. (+ IVA) anual c/u. Recargo del 50% en administración por litigio sin negligencia.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- DIAGRAMA RADIAL COMPARATIVO DE ESTRUCTURA DE COSTOS -->
+      <div id="diagrama-radial" class="radial-chart-container">
+        <div class="radial-chart-header">
+          <div>
+            <h3 class="radial-chart-title">Diagrama Radial Comparativo: Comportamiento por Concepto</h3>
+            <p style="font-size: 0.8rem; color: var(--slate-grey); margin-top: 3px;">
+              Escala normalizada relativa (0 a 100 con escalones del 20%) y valores monetarios de referencia por institución y sociedad.
+            </p>
+          </div>
+          <div class="radial-chart-legend">
+            <div class="legend-item">
+              <span class="legend-color-dot" style="background-color: #0E5283;"></span>
+              <span style="color: #0E5283;">BBVA (Aceites NSN)</span>
+            </div>
+            <div class="legend-item">
+              <span class="legend-color-dot" style="background-color: #6B1D2F;"></span>
+              <span style="color: #6B1D2F;">INVEX (Integradora RVS)</span>
+            </div>
+            <div class="legend-item">
+              <span class="legend-color-dot" style="background-color: #2e7d32;"></span>
+              <span style="color: #2e7d32;">Banregio (Grupo Roux)</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="radar-wrapper">
+          <svg class="radar-svg" viewBox="0 0 540 540">
+            <!-- Centro: (270, 270), Radio máximo: 175 -->
+            <polygon class="radar-grid-line" points="270,235 303.3,259.2 290.6,298.3 249.4,298.3 236.7,259.2" />
+            <polygon class="radar-grid-line" points="270,200 336.6,248.4 311.1,326.6 228.9,326.6 203.4,248.4" />
+            <polygon class="radar-grid-line" points="270,165 369.9,237.6 331.7,355.0 208.3,355.0 170.1,237.6" />
+            <polygon class="radar-grid-line" points="270,130 403.1,226.7 352.3,383.3 187.7,383.3 136.9,226.7" />
+            <polygon class="radar-grid-line" style="stroke: #b5cbe0; stroke-width: 1.5; stroke-dasharray: none;" points="270,95 436.4,215.9 372.8,411.6 167.2,411.6 103.6,215.9" />
+
+            <!-- Parámetros numéricos en el eje vertical -->
+            <text class="radar-grid-val" x="270" y="232">20%</text>
+            <text class="radar-grid-val" x="270" y="197">40%</text>
+            <text class="radar-grid-val" x="270" y="162">60%</text>
+            <text class="radar-grid-val" x="270" y="127">80%</text>
+            <text class="radar-grid-val" x="270" y="92" style="font-weight:900; fill:var(--navy-dark);">100%</text>
+
+            <!-- Ejes radiales (Spokes) -->
+            <line class="radar-spoke" x1="270" y1="270" x2="270" y2="95" />
+            <line class="radar-spoke" x1="270" y1="270" x2="436.4" y2="215.9" />
+            <line class="radar-spoke" x1="270" y1="270" x2="372.8" y2="411.6" />
+            <line class="radar-spoke" x1="270" y1="270" x2="167.2" y2="411.6" />
+            <line class="radar-spoke" x1="270" y1="270" x2="103.6" y2="215.9" />
+
+            <!-- Etiquetas de Ejes con Parámetros Máximos de Referencia -->
+            <text class="radar-axis-label" x="270" y="68">ACEPTACIÓN / APERTURA</text>
+            <text class="radar-axis-label" x="270" y="80" style="font-size: 9.5px; fill: var(--slate-grey); font-weight:600;">(Máx: $50,000 M.N.)</text>
+
+            <text class="radar-axis-label" x="446" y="212" style="text-anchor: start;">ADMINISTRACIÓN ANUAL</text>
+            <text class="radar-axis-label" x="446" y="224" style="text-anchor: start; font-size: 9.5px; fill: var(--slate-grey); font-weight:600;">(Máx: $150,000 M.N.)</text>
+
+            <text class="radar-axis-label" x="390" y="434" style="text-anchor: start;">MODIFICATORIOS</text>
+            <text class="radar-axis-label" x="390" y="446" style="text-anchor: start; font-size: 9.5px; fill: var(--slate-grey); font-weight:600;">(Máx: $25,000 M.N.)</text>
+
+            <text class="radar-axis-label" x="150" y="434" style="text-anchor: end;">PODERES Y ACTOS</text>
+            <text class="radar-axis-label" x="150" y="446" style="text-anchor: end; font-size: 9.5px; fill: var(--slate-grey); font-weight:600;">(Máx: $15,000 M.N.)</text>
+
+            <text class="radar-axis-label" x="92" y="212" style="text-anchor: end;">CARGOS EXTRA / RIESGO</text>
+            <text class="radar-axis-label" x="92" y="224" style="text-anchor: end; font-size: 9.5px; fill: var(--slate-grey); font-weight:600;">(Subcuentas / Litigios)</text>
+
+            <!-- POLÍGONO 1: BBVA MÉXICO -->
+            <polygon class="radar-polygon"
+              points="270,130 381.0,233.9 372.8,411.6 167.2,411.6 220.1,253.8"
+              style="fill: #0E5283; stroke: #0E5283;" />
+            <circle class="radar-point" cx="270" cy="130" r="4.5" fill="#0E5283" />
+            <circle class="radar-point" cx="381.0" cy="233.9" r="4.5" fill="#0E5283" />
+            <circle class="radar-point" cx="372.8" cy="411.6" r="4.5" fill="#0E5283" />
+            <circle class="radar-point" cx="167.2" cy="411.6" r="4.5" fill="#0E5283" />
+            <circle class="radar-point" cx="220.1" cy="253.8" r="4.5" fill="#0E5283" />
+
+            <!-- POLÍGONO 2: BANCO INVEX -->
+            <polygon class="radar-polygon"
+              points="270,95 436.4,215.9 290.6,298.3 252.8,293.6 178.4,239.2"
+              style="fill: #6B1D2F; stroke: #6B1D2F;" />
+            <circle class="radar-point" cx="270" cy="95" r="4.5" fill="#6B1D2F" />
+            <circle class="radar-point" cx="436.4" cy="215.9" r="4.5" fill="#6B1D2F" />
+            <circle class="radar-point" cx="290.6" cy="298.3" r="4.5" fill="#6B1D2F" />
+            <circle class="radar-point" cx="252.8" cy="293.6" r="4.5" fill="#6B1D2F" />
+            <circle class="radar-point" cx="178.4" cy="239.2" r="4.5" fill="#6B1D2F" />
+
+            <!-- POLÍGONO 3: BANREGIO -->
+            <polygon class="radar-polygon"
+              points="270,95 381.0,233.9 352.3,383.3 234.0,319.6 120.2,221.3"
+              style="fill: #2e7d32; stroke: #2e7d32;" />
+            <circle class="radar-point" cx="270" cy="95" r="4.5" fill="#2e7d32" />
+            <circle class="radar-point" cx="381.0" cy="233.9" r="4.5" fill="#2e7d32" />
+            <circle class="radar-point" cx="352.3" cy="383.3" r="4.5" fill="#2e7d32" />
+            <circle class="radar-point" cx="234.0" cy="319.6" r="4.5" fill="#2e7d32" />
+            <circle class="radar-point" cx="120.2" cy="221.3" r="4.5" fill="#2e7d32" />
+
+            <!-- Valores Anotados -->
+            <text class="radar-tooltip" x="278" y="132" fill="#0E5283">$40k</text>
+            <text class="radar-tooltip" x="278" y="100" fill="#6B1D2F">$50k</text>
+
+            <text class="radar-tooltip" x="388" y="244" fill="#0E5283">$100k</text>
+            <text class="radar-tooltip" x="424" y="210" fill="#6B1D2F">$150k</text>
+
+            <text class="radar-tooltip" x="376" y="408" fill="#0E5283">$25k</text>
+            <text class="radar-tooltip" x="345" y="375" fill="#2e7d32">$20k</text>
+            <text class="radar-tooltip" x="296" y="306" fill="#6B1D2F">$5k</text>
+
+            <text class="radar-tooltip" x="135" y="408" fill="#0E5283">$15k</text>
+            <text class="radar-tooltip" x="195" y="325" fill="#2e7d32">$3.5k</text>
+            <text class="radar-tooltip" x="238" y="306" fill="#6B1D2F">$2.5k</text>
+
+            <text class="radar-tooltip" x="85" y="235" fill="#2e7d32">+50% / $24k</text>
+          </svg>
+        </div>
+      </div>
+
+      <div class="final-statement-box" style="margin-top: 24px; border-left-color: var(--wine);">
+        Las cifras presentadas corresponden estrictamente a las cotizaciones base proporcionadas por las instituciones bancarias analizadas, las cuales se encuentran sujetas a sus respectivos plazos de vigencia de 30 días y a la autorización formal de sus correspondientes comités de aceptación fiduciaria.
+      </div>
+    </section>
+  </main>
+
+  <!-- PIE DE PÁGINA INSTITUCIONAL -->
+  <footer class="site-footer">
+    <div class="footer-container">
+      <div class="footer-top">
+        <div class="logo-badge-card footer-logo">
+          <div class="logo-container" title="Ramírez Palos & Aréchiga Temores Abogados Corporativos & Propiedad Intelectual">
+            <img src="../../assets/logo-rpat-compacto.png" alt="Ramírez Palos & Aréchiga Temores" class="logo-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-flex';">
+            <div class="logo-fallback">RPAT</div>
+          </div>
+        </div>
+        <div class="footer-signature">
+          <div class="signature-label">Firma Emisora</div>
+          <div class="signature-name" style="font-size: 0.95rem; line-height: 1.35; max-width: 500px;">
+            RAMÍREZ PALOS & ARÉCHIGA TEMORES<br>
+            <span style="font-size: 0.75rem; font-weight: 700; color: var(--sky-light); letter-spacing: 0.08em;">ABOGADOS CORPORATIVOS & PROPIEDAD INTELECTUAL</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-legal">
+        LA INFORMACIÓN PRESENTADA AQUÍ ES UN RESUMEN GENERAL DE LA OPERACIÓN QUE FUE REFERIDA PARA SU REVISIÓN. SE RECOMIENDA CONSULTAR CADA CONTRATO RELACIONADO Y COMENTAR CON EL PROFESIONISTA DE SU CONFIANZA EL ALCANCE DE LAS DECISIONES.
+      </div>
+
+      <div class="footer-bottom">
+        <div>© 2026 RAMÍREZ PALOS & ARÉCHIGA TEMORES ABOGADOS CORPORATIVOS & PROPIEDAD INTELECTUAL &mdash; TODOS LOS DERECHOS RESERVADOS</div>
+        <div>REPORTE DE TARIFAS Y COMISIONES FIDUCIARIAS | GUADALAJARA, JALISCO</div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ACORDEÓN DE TARJETAS -->
+  <script>
+    // 1. Manejo del Acordeón
+    function toggleAccordion(cardId) {
+      const card = document.getElementById(cardId);
+      if (!card) return;
+      card.classList.toggle('open');
+      updateToggleAllBtn();
+    }
+
+    function updateToggleAllBtn() {
+      const cards = document.querySelectorAll('.bank-card');
+      const btn = document.getElementById('btn-toggle-all');
+      if (!btn) return;
+      const allOpen = Array.from(cards).every(c => c.classList.contains('open'));
+      btn.textContent = allOpen ? 'Colapsar Todas las Tarjetas' : 'Expandir Todas las Tarjetas';
+    }
+
+    // 2. Inicialización
+    document.addEventListener('DOMContentLoaded', function() {
+      // Listener botón colapsar/expandir todo
+      const btnToggleAll = document.getElementById('btn-toggle-all');
+      if (btnToggleAll) {
+        btnToggleAll.addEventListener('click', function() {
+          const cards = document.querySelectorAll('.bank-card');
+          const allOpen = Array.from(cards).every(c => c.classList.contains('open'));
+          cards.forEach(c => {
+            if (allOpen) {
+              c.classList.remove('open');
+            } else {
+              c.classList.add('open');
+            }
+          });
+          this.textContent = allOpen ? 'Expandir Todas las Tarjetas' : 'Colapsar Todas las Tarjetas';
+        });
+      }
+
+    });
+  </script>
+</body>
+</html>

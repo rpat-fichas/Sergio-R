@@ -10,6 +10,16 @@
       "descripcion": "Banregio y Actinver lado a lado: honorarios, costo proyectado a 3 años, condiciones, vencimientos y puntos a confirmar.",
       "fecha": "2026-12-10",
       "estatus": "En evaluación"
+    },
+    {
+      "carpeta": "EstructuraCostos",
+      "tema": "Fideicomisos de control accionario",
+      "lugar": "Guadalajara / Monterrey",
+      "etiqueta": "Fideicomisos de control accionario · Guadalajara / Monterrey",
+      "titulo": "Reporte de tarifas y comisiones fiduciarias",
+      "descripcion": "BBVA, Invex y Banregio para Aceites NSN, Integradora RVS y Grupo Francomexicano Roux: honorarios, cuadro comparativo y diagrama radial.",
+      "fecha": "2026-11-03",
+      "estatus": "Cotizaciones base vigentes"
     }
   ]
 }
