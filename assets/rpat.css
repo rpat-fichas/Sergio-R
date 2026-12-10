@@ -1039,3 +1039,28 @@ code.term {
 }
 .step-number { color: #ffffff; }
 .bank-label { display: inline-flex; align-self: flex-start; align-items: center; padding: 0.35rem 0.8rem; background-color: var(--rpat-navy); color: #ffffff; font-weight: 800; font-size: 0.85rem; letter-spacing: 0.04em; text-transform: uppercase; border-radius: 0.6rem; white-space: nowrap; }
+
+/* Matriz compuesta interactiva: resaltar un banco */
+.legend-btn { font: inherit; font-weight: 700; background: #ffffff; border: 1.5px solid var(--border-color); border-radius: 999px; padding: 0.35rem 0.85rem; cursor: pointer; transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease, opacity 0.25s ease; -webkit-tap-highlight-color: transparent; }
+.legend-btn:hover, .legend-btn:focus-visible, .legend-btn[aria-pressed="true"] { transform: translateY(-2px); box-shadow: 0 6px 16px rgba(0, 56, 101, 0.15); border-color: var(--rpat-navy); outline: none; }
+.legend-btn .legend-swatch { transition: transform 0.25s ease; }
+.legend-btn:hover .legend-swatch, .legend-btn[aria-pressed="true"] .legend-swatch { transform: scale(1.2); }
+.radar-hint { font-size: 0.75rem; color: var(--text-slate); margin: -0.25rem 0 0.5rem; }
+#radar-compuesto .rf { transition: fill-opacity 0.35s ease, opacity 0.35s ease; cursor: pointer; }
+#radar-compuesto .rl { transition: stroke-width 0.35s ease, opacity 0.35s ease; }
+#radar-compuesto .rt, #radar-compuesto .rubro-chip, #radar-compuesto .legend-btn { transition: opacity 0.35s ease, transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease; }
+#radar-compuesto[data-focus] .rf, #radar-compuesto[data-focus] .rl, #radar-compuesto[data-focus] .rt,
+#radar-compuesto[data-focus] .rubro-chip, #radar-compuesto[data-focus] .legend-btn { opacity: 0.22; }
+#radar-compuesto[data-focus="banregio"] [data-b="banregio"],
+#radar-compuesto[data-focus="actinver"] [data-b="actinver"] { opacity: 1; }
+#radar-compuesto[data-focus="banregio"] .rf[data-b="banregio"],
+#radar-compuesto[data-focus="actinver"] .rf[data-b="actinver"] { fill-opacity: 0.68; }
+#radar-compuesto[data-focus="banregio"] .rl[data-b="banregio"],
+#radar-compuesto[data-focus="actinver"] .rl[data-b="actinver"] { stroke-width: 4; }
+@media (prefers-reduced-motion: reduce) {
+    #radar-compuesto *, .legend-btn { transition: none !important; }
+}
+@media (max-width: 640px) {
+    .radar-legend { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem; }
+    .legend-btn { padding: 0.3rem 0.7rem; font-size: 0.78rem; }
+}
