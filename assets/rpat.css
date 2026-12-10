@@ -1037,3 +1037,5 @@ code.term {
 @media (max-width: 640px) {
     .rubro-chip b { flex-basis: 100%; padding-left: 0.95rem; }
 }
+.step-number { color: #ffffff; }
+.bank-label { display: inline-flex; align-self: flex-start; align-items: center; padding: 0.35rem 0.8rem; background-color: var(--rpat-navy); color: #ffffff; font-weight: 800; font-size: 0.85rem; letter-spacing: 0.04em; text-transform: uppercase; border-radius: 0.6rem; white-space: nowrap; }
