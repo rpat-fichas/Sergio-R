@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Portal de Fichas Técnicas · Sergio R | Ramírez Palos &amp; Aréchiga Temores</title>
+    <script src="assets/acceso.js?v=20261210a" data-pagina="portada"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/rpat.css?v=20261210a">
+</head>
+<body>
+
+    <!-- PANTALLA DE ACCESO (única para todo el portal) -->
+    <div id="lock-screen" role="dialog" aria-modal="true" aria-labelledby="lock-title">
+        <div class="lock-card">
+            <div class="logo-wrapper lock-logo-card">
+                <img src="assets/logo-rpat.png" alt="Ramírez Palos &amp; Aréchiga Temores" onerror="this.outerHTML='&lt;span class=&quot;logo-respaldo&quot; style=&quot;display:inline-block&quot;&gt;RPAT&lt;/span&gt;'">
+            </div>
+            <h1 id="lock-title" class="lock-title">Portal de Fichas Técnicas</h1>
+            <p class="lock-subtitle">Ingrese la clave proporcionada para consultar los documentos de Sergio R.</p>
+            <form id="lock-form" class="lock-input-group" autocomplete="off">
+                <input type="password" id="lock-password" class="lock-input" placeholder="CLAVE DE ACCESO" aria-label="Clave de acceso" required>
+                <button type="submit" class="lock-btn">Desbloquear expediente</button>
+            </form>
+            <div id="lock-error" class="lock-error" aria-live="polite"></div>
+        </div>
+    </div>
+
+    <!-- BARRA SUPERIOR -->
+    <header class="sticky-nav">
+        <div class="nav-container">
+            <a href="./" class="logo-capsula" aria-label="Inicio">
+                <img src="assets/logo-rpat.png" alt="Ramírez Palos &amp; Aréchiga Temores" onerror="this.parentNode.classList.add('sin-logo'); this.remove();">
+                <span class="logo-respaldo">RPAT</span>
+            </a>
+            <div class="nav-client-group">
+                <span class="nav-client">Cliente · <strong>Sergio R</strong></span>
+            </div>
+        </div>
+    </header>
+
+    <!-- ENCABEZADO -->
+    <section class="hero-header">
+        <div class="hero-container">
+            <div class="hero-pill">
+                <span class="hero-pill-dot"></span>
+                <span>PORTAL DE FICHAS TÉCNICAS</span>
+            </div>
+            <h1 class="hero-title">Sergio R</h1>
+            <p class="hero-desc">
+                Bienvenido. Aquí encontrará las fichas técnicas que el despacho ha preparado para usted. Seleccione una para consultarla.
+            </p>
+        </div>
+    </section>
+
+    <!-- FICHAS -->
+    <main class="main-content">
+        <section class="card-presentation" id="fichas">
+            <div class="card-header">
+                <div class="card-title-group">
+                    <div class="title-accent-bar"></div>
+                    <h2 class="card-title">Fichas disponibles</h2>
+                </div>
+            </div>
+            <!-- Las tarjetas se generan solas a partir de fichas.json -->
+            <div class="fichas-grid" id="fichas-grid"></div>
+            <div class="fichas-vacio" id="fichas-vacio" hidden>
+                <strong>Próximamente</strong>
+                Las fichas de su expediente aparecerán aquí en cuanto estén listas.
+            </div>
+        </section>
+    </main>
+
+    <!-- PIE DE PÁGINA -->
+    <footer class="site-footer">
+        <div class="footer-container">
+            <div class="footer-logos-stack">
+                <span class="logo-capsula">
+                    <img src="assets/logo-rpat-compacto.png" alt="Ramírez Palos · Abogados Corporativos / Propiedad Intelectual" onerror="this.parentNode.classList.add('sin-logo'); this.remove();">
+                    <span class="logo-respaldo">RPAT</span>
+                </span>
+            </div>
+            <div class="footer-texts">
+                <div class="footer-signature">Firma Emisora · Ramírez Palos &amp; Aréchiga Temores<span>Abogados Corporativos &amp; Propiedad Intelectual</span></div>
+                <div class="footer-copyright">© 2026 Ramírez Palos &amp; Aréchiga Temores — Todos los derechos reservados</div>
+                <p class="footer-disclaimer">
+                    La información presentada aquí es un resumen general de la operación que fue referida para su revisión. Se recomienda consultar cada contrato relacionado y comentar con el profesionista de su confianza el alcance de las decisiones.
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        /* Tarjetas de fichas (2-2) generadas a partir de fichas.json */
+        (function () {
+            var MESES = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
+            var grid = document.getElementById('fichas-grid');
+            var vacio = document.getElementById('fichas-vacio');
+            function fechaCorta(iso) {
+                var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso || '');
+                return m ? parseInt(m[3], 10) + ' ' + MESES[parseInt(m[2], 10) - 1] + ' ' + m[1] : (iso || '');
+            }
+            function el(tag, cls, txt) {
+                var n = document.createElement(tag);
+                if (cls) n.className = cls;
+                if (txt != null) n.textContent = txt;
+                return n;
+            }
+            function dato(etq, val) {
+                var d = el('div', 'ficha-fact');
+                d.appendChild(el('span', 'ficha-fact-label', etq));
+                d.appendChild(el('span', 'ficha-fact-value', val));
+                return d;
+            }
+            function tarjeta(fi) {
+                var c = el('article', 'ficha-card');
+                var etq = fi.etiqueta || [fi.tema, fi.lugar].filter(Boolean).join(' · ');
+                if (etq) c.appendChild(el('div', 'ficha-card-tag', etq));
+                c.appendChild(el('h3', 'ficha-card-title', fi.titulo));
+                if (fi.descripcion) c.appendChild(el('p', 'ficha-card-desc', fi.descripcion));
+                var facts = el('div', 'ficha-card-facts');
+                facts.appendChild(dato('Fecha', fechaCorta(fi.fecha)));
+                facts.appendChild(dato('Estatus', fi.estatus || '—'));
+                c.appendChild(facts);
+                var a = el('a', 'btn-ficha', 'Ver ficha →');
+                a.href = 'fichas/' + encodeURIComponent(fi.carpeta) + '/';
+                c.appendChild(a);
+                return c;
+            }
+            fetch('fichas.json?v=' + Date.now(), { cache: 'no-store' })
+                .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+                .then(function (data) {
+                    var fichas = ((data && data.fichas) || []).slice().sort(function (a, b) {
+                        return (b.fecha || '').localeCompare(a.fecha || '');
+                    });
+                    fichas.forEach(function (fi) { grid.appendChild(tarjeta(fi)); });
+                    vacio.hidden = fichas.length > 0;
+                })
+                .catch(function () {
+                    vacio.hidden = false;
+                    vacio.innerHTML = '<strong>No se pudieron cargar las fichas</strong>Recargue la página.';
+                });
+        })();
+    </script>
+</body>
+</html>
