@@ -1066,3 +1066,18 @@ code.term {
 }
 .btn-filtros-movil { color: #ffffff; }
 .btn-filtros-movil .filtros-tab-n { background-color: var(--rpat-wine); color: #ffffff; }
+
+/* Tres elementos comparativos: en una fila en escritorio, una columna en pantallas menores */
+.quote-grid.cols-3, .roadmap-grid.cols-3, .vence-list.cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (max-width: 1023px) {
+    .quote-grid.cols-3, .roadmap-grid.cols-3, .vence-list.cols-3 { grid-template-columns: minmax(0, 1fr); }
+}
+.matrix-table td small { display: block; font-size: 0.75rem; font-weight: 600; color: var(--text-slate); margin-top: 0.2rem; }
+#radar-compuesto[data-focus="bim"] [data-b="bim"] { opacity: 1; }
+#radar-compuesto[data-focus="bim"] .rf[data-b="bim"] { fill-opacity: 0.68; }
+#radar-compuesto[data-focus="bim"] .rl[data-b="bim"] { stroke-width: 4; }
+.radar-legend { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.45rem; }
+.radar-legend .legend-btn { padding: 0.3rem 0.7rem; font-size: 0.76rem; gap: 0.4rem; }
+.radar-legend .legend-swatch { width: 12px; height: 12px; }
+.radar-legend { gap: 0.35rem; }
+.radar-legend .legend-btn { padding: 0.28rem 0.55rem; font-size: 0.73rem; gap: 0.35rem; }
