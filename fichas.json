@@ -42,9 +42,9 @@
       "lugar": "Guadalajara / Monterrey",
       "etiqueta": "Fideicomisos de control accionario · Guadalajara / Monterrey",
       "titulo": "Reporte de tarifas y comisiones fiduciarias",
-      "descripcion": "BBVA, Invex y Banregio para Aceites NSN, Integradora RVS y Grupo Francomexicano Roux: honorarios, cuadro comparativo y diagrama radial.",
-      "fecha": "2026-11-03",
-      "estatus": "Cotizaciones base vigentes",
+      "descripcion": "BBVA, Invex y Banregio para Grupo Francomexicano Roux: honorarios, comparativa de costos a 3 años y diagrama radial. Cotización seleccionada: BBVA.",
+      "fecha": "2026-12-17",
+      "estatus": "BBVA seleccionada",
       "palabras": [
         "control accionario",
         "acciones",
@@ -53,8 +53,6 @@
         "BBVA",
         "Invex",
         "Banregio",
-        "Aceites NSN",
-        "Integradora RVS",
         "Grupo Francomexicano Roux",
         "honorarios",
         "tarifas",
@@ -63,7 +61,10 @@
         "modificaciones",
         "subcuentas",
         "SPEI",
-        "cotización"
+        "cotización",
+        "cotización seleccionada",
+        "costo a 3 años",
+        "desembolso inicial"
       ]
     }
   ]

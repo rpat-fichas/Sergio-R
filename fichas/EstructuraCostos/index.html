@@ -890,6 +890,45 @@
       .radial-chart-container { padding: 18px 14px; }
     }
     @media (prefers-reduced-motion: reduce) { #radar-compuesto * { transition: none !important; } }
+
+    /* Sección 3: comparativa de costos y cotización seleccionada */
+    .bank-badge-sel { background: var(--navy-dark) !important; color: var(--white) !important; border-color: var(--navy-dark) !important; }
+    #seccion-03 .sel-card { background: linear-gradient(135deg, var(--navy-dark) 0%, var(--navy-medium) 100%); border-left: 6px solid var(--wine); color: var(--white); border-radius: var(--radius-sm); padding: 22px 24px; margin-bottom: 22px; }
+    #seccion-03 .sel-label { font-size: 0.72rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: var(--sky-light); }
+    #seccion-03 .sel-name { font-size: 1.5rem; font-weight: 900; letter-spacing: -0.02em; margin: 4px 0 10px; }
+    #seccion-03 .sel-text { font-size: 0.9rem; line-height: 1.55; color: rgba(255,255,255,0.92); }
+    #seccion-03 .sel-list { margin: 10px 0 4px 18px; font-size: 0.88rem; line-height: 1.55; }
+    #seccion-03 .sel-list li { margin-bottom: 5px; }
+    #seccion-03 .sel-note { margin-top: 10px; padding-top: 10px; border-top: 1px solid rgba(189,211,230,0.3); font-size: 0.84rem; }
+    #seccion-03 .fin-banner { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-bottom: 20px; }
+    #seccion-03 .fin-metric { background: #f8fbfe; border: 1px solid var(--color-border); border-radius: var(--radius-sm); padding: 14px 16px; }
+    #seccion-03 .fin-metric-sel { border: 2px solid #1A9FD9; background: #eef7fc; }
+    #seccion-03 .fin-metric-label { font-size: 0.68rem; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: var(--slate-grey); }
+    #seccion-03 .fin-metric-amount { font-size: 1.3rem; font-weight: 900; color: var(--navy-dark); margin: 4px 0 2px; }
+    #seccion-03 .fin-metric-sub { font-size: 0.75rem; color: var(--slate-grey); }
+    #seccion-03 .cmp-legend { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 0.78rem; color: var(--slate-grey); }
+    #seccion-03 .cmp-legend b.best { color: #15803d; } #seccion-03 .cmp-legend b.warn { color: #b45309; } #seccion-03 .cmp-legend b.sel { color: #0F7FB3; }
+    #seccion-03 .cmp-table .col-sel { background: #eef7fc; }
+    #seccion-03 .cmp-table th.col-sel { background: #dcEFFa; border-top: 3px solid #1A9FD9; }
+    #seccion-03 .th-sel { display: inline-block; margin-top: 4px; padding: 2px 8px; border-radius: 999px; background: var(--navy-dark); color: var(--white); font-size: 0.64rem; letter-spacing: 0.04em; }
+    #seccion-03 .cell-best { color: #15803d; font-weight: 700; }
+    #seccion-03 .cell-warn { color: #b45309; font-weight: 600; }
+    #seccion-03 .row-total td { font-weight: 800; color: var(--navy-dark); background: #f0f5fa; }
+    #seccion-03 .row-total td.col-sel { background: #dcEFFa; }
+    #seccion-03 .row-total td.cell-best { color: #15803d; } #seccion-03 .row-total td.cell-warn { color: #b45309; }
+    #seccion-03 .cmp-foot { margin-top: 10px; font-size: 0.76rem; color: var(--slate-grey); line-height: 1.5; }
+    #seccion-03 .radial-chart-container { margin-top: 24px; }
+    #seccion-03 .confirm-box { margin-top: 24px; background: #fbf5f6; border: 1px solid var(--color-border); border-left: 4px solid var(--wine); border-radius: 6px; padding: 16px 20px; }
+    #seccion-03 .confirm-title { font-weight: 800; color: var(--navy-dark); margin-bottom: 8px; font-size: 0.92rem; }
+    #seccion-03 .confirm-list { margin-left: 18px; font-size: 0.85rem; line-height: 1.55; color: var(--charcoal); }
+    #seccion-03 .confirm-list li { margin-bottom: 4px; }
+    #seccion-03 .confirm-list li::marker { color: var(--wine); }
+    @media (max-width: 900px) { #seccion-03 .fin-banner { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 480px) { #seccion-03 .fin-banner { grid-template-columns: minmax(0, 1fr); } #seccion-03 .sel-card { padding: 18px; } }
+    @media (max-width: 480px) {
+      .bank-card-header { flex-wrap: wrap; gap: 10px; }
+      .bank-header-meta { margin-left: auto; }
+    }
   </style>
 </head>
 <body>
@@ -907,11 +946,11 @@
     <ul class="nav-links">
       <li><a href="../../" class="nav-back">← Portal</a></li>
       <li><a href="#seccion-01">1. Desglose de Costos</a></li>
-      <li><a href="#banco-bbva">BBVA (Aceites NSN)</a></li>
-      <li><a href="#banco-invex">INVEX (Integradora RVS)</a></li>
-      <li><a href="#banco-banregio">Banregio (Grupo Roux)</a></li>
+      <li><a href="#banco-bbva">BBVA · Seleccionada</a></li>
+      <li><a href="#banco-invex">INVEX</a></li>
+      <li><a href="#banco-banregio">Banregio</a></li>
       <li><a href="#seccion-02">2. Cuadro Comparativo</a></li>
-      <li><a href="#diagrama-radial">Diagrama Radial</a></li>
+      <li><a href="#seccion-03">3. Comparativa de Costos</a></li>
     </ul>
   </nav>
 
@@ -921,13 +960,13 @@
       <div class="hero-tag">Análisis Comparativo Financiero</div>
       <h1 class="hero-title">Reporte de Tarifas y Comisiones Fiduciarias</h1>
       <p class="hero-lead">
-        Revisión objetiva e individualizada de los esquemas tarifarios, honorarios fiduciarios y condiciones contractuales cotizadas por BBVA México, Banco INVEX y Banregio para su correspondiente asignación corporativa y patrimonial.
+        Revisión objetiva e individualizada de los esquemas tarifarios, honorarios fiduciarios y condiciones contractuales cotizadas por BBVA México, Banco INVEX y Banregio para el fideicomiso de Grupo Francomexicano Roux. La cotización seleccionada es la de BBVA México.
       </p>
       <div class="hero-meta-strip">
         <div class="hero-meta-item">Fecha de Emisión: <strong>Noviembre 2026</strong></div>
         <div class="hero-meta-item">Plaza: <strong>Guadalajara, Jal. / Monterrey, N.L.</strong></div>
         <div class="hero-meta-item">Firma Emisora: <strong>Ramírez Palos & Aréchiga Temores Abogados Corporativos & Propiedad Intelectual</strong></div>
-        <div class="hero-meta-item">Estatus: <strong>Cotizaciones Base Vigentes</strong></div>
+        <div class="hero-meta-item">Estatus: <strong>BBVA seleccionada</strong></div>
       </div>
     </div>
   </header>
@@ -939,9 +978,9 @@
     <section id="seccion-01" class="card-presentation">
       <span class="card-index">SECCIÓN 1</span>
       <div class="section-title-wrap">
-        <h2 class="section-title">1. Desglose de Costos por Banco / Sociedad</h2>
+        <h2 class="section-title">1. Desglose de Costos por Banco</h2>
         <p class="section-subtitle">
-          Esta sección sintetiza exclusivamente las tarifas, comisiones y condiciones económicas estipuladas en cada una de las propuestas fiduciarias analizadas. La identificación precisa de los compromisos financieros fijos y variables asociados a cada contrato fiduciario y entidad asignada constituye un elemento indispensable para el análisis de los costos derivados de la gestión patrimonial, por lo que los datos expuestos se presentan de forma puramente objetiva, omitiendo juicios de valor, recomendaciones de selección o dictámenes.
+          Esta sección sintetiza exclusivamente las tarifas, comisiones y condiciones económicas estipuladas en cada una de las propuestas fiduciarias analizadas. La identificación precisa de los compromisos financieros fijos y variables asociados a cada contrato fiduciario y entidad asignada constituye un elemento indispensable para el análisis de los costos derivados de la gestión patrimonial, Las tres cotizaciones corresponden a la misma sociedad, Grupo Francomexicano Roux. La comparativa de costos y la cotización seleccionada (BBVA México) se presentan en la Sección 3.
         </p>
       </div>
 
@@ -955,11 +994,11 @@
       <div id="banco-bbva" class="bank-card open">
         <div class="bank-card-header" onclick="toggleAccordion('banco-bbva')">
           <div>
-            <h3 class="bank-card-title">1.1. BBVA México, S.A. &mdash; Aceites NSN</h3>
-            <div class="bank-card-sub">Sociedad Asignada: <strong>Aceites NSN</strong> | Propuesta: Control Accionario con Pago de Dividendos</div>
+            <h3 class="bank-card-title">1.1. BBVA México, S.A. &mdash; Grupo Francomexicano Roux</h3>
+            <div class="bank-card-sub">Sociedad Asignada: <strong>Grupo Francomexicano Roux</strong> | Propuesta: Control Accionario con Pago de Dividendos</div>
           </div>
           <div class="bank-header-meta">
-            <span class="bank-badge">Aceites NSN</span>
+            <span class="bank-badge bank-badge-sel">✓ Seleccionada</span>
             <div class="accordion-chevron">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
             </div>
@@ -972,12 +1011,12 @@
             <div class="subcard-item subcard-full" style="border-left: 4px solid var(--navy-medium); background: #fdfefe;">
               <div class="subcard-header">
                 <span class="subcard-indicator accent"></span>
-                <span class="subcard-title" style="font-size: 0.88rem; color: var(--wine);">PUNTO DE ASIGNACIÓN SOCIETARIA: ACEITES NSN</span>
+                <span class="subcard-title" style="font-size: 0.88rem; color: var(--wine);">PUNTO DE ASIGNACIÓN SOCIETARIA: GRUPO FRANCOMEXICANO ROUX</span>
               </div>
               <div class="subcard-content">
-                <div style="margin-bottom: 4px;"><strong>Sociedad Operativa Asignada:</strong> <span class="highlight-pill" style="font-size: 0.95rem;">Aceites NSN</span></div>
+                <div style="margin-bottom: 4px;"><strong>Sociedad Operativa Asignada:</strong> <span class="highlight-pill" style="font-size: 0.95rem;">Grupo Francomexicano Roux</span></div>
                 <div><strong>Institución Fiduciaria:</strong> BBVA México, S.A., Institución de Banca Múltiple, Grupo Financiero BBVA México.</div>
-                <div><strong>Finalidad Contractual:</strong> Fideicomiso de Control Accionario con Pago de Dividendos; tenencia de partes sociales de la sociedad <strong>Aceites NSN</strong>.</div>
+                <div><strong>Finalidad Contractual:</strong> Fideicomiso de Control Accionario con Pago de Dividendos; tenencia de partes sociales de <strong>Grupo Francomexicano Roux</strong>.</div>
               </div>
             </div>
 
@@ -1067,11 +1106,11 @@
       <div id="banco-invex" class="bank-card open">
         <div class="bank-card-header" onclick="toggleAccordion('banco-invex')">
           <div>
-            <h3 class="bank-card-title">1.2. Banco INVEX, S.A. &mdash; Integradora RVS</h3>
-            <div class="bank-card-sub">Sociedad Asignada: <strong>Integradora RVS, S.A. de C.V.</strong> | Propuesta: Fideicomiso</div>
+            <h3 class="bank-card-title">1.2. Banco INVEX, S.A. &mdash; Grupo Francomexicano Roux</h3>
+            <div class="bank-card-sub">Sociedad Asignada: <strong>Grupo Francomexicano Roux</strong> | Propuesta: Fideicomiso</div>
           </div>
           <div class="bank-header-meta">
-            <span class="bank-badge">Integradora RVS</span>
+            <span class="bank-badge">Grupo Roux</span>
             <div class="accordion-chevron">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
             </div>
@@ -1084,12 +1123,12 @@
             <div class="subcard-item subcard-full" style="border-left: 4px solid var(--navy-medium); background: #fdfefe;">
               <div class="subcard-header">
                 <span class="subcard-indicator accent"></span>
-                <span class="subcard-title" style="font-size: 0.88rem; color: var(--wine);">PUNTO DE ASIGNACIÓN SOCIETARIA: INTEGRADORA RVS</span>
+                <span class="subcard-title" style="font-size: 0.88rem; color: var(--wine);">PUNTO DE ASIGNACIÓN SOCIETARIA: GRUPO FRANCOMEXICANO ROUX</span>
               </div>
               <div class="subcard-content">
-                <div style="margin-bottom: 4px;"><strong>Sociedad Asignada:</strong> <span class="highlight-pill" style="font-size: 0.95rem;">Integradora RVS, S.A. de C.V.</span></div>
+                <div style="margin-bottom: 4px;"><strong>Sociedad Asignada:</strong> <span class="highlight-pill" style="font-size: 0.95rem;">Grupo Francomexicano Roux</span></div>
                 <div><strong>Institución Fiduciaria:</strong> Banco INVEX, S.A., INVEX Grupo Financiero.</div>
-                <div><strong>Finalidad Contractual:</strong> Propiedad fiduciaria y custodia de acciones representativas del capital social de la sociedad <strong>Integradora RVS, S.A. de C.V.</strong></div>
+                <div><strong>Finalidad Contractual:</strong> Propiedad fiduciaria y custodia de acciones representativas del capital social de <strong>Grupo Francomexicano Roux</strong></div>
               </div>
             </div>
 
@@ -1318,16 +1357,16 @@
           <thead>
             <tr>
               <th class="concept-col">Concepto de Costo</th>
-              <th>BBVA México, S.A.<br><span style="font-size:0.75rem; font-weight:800; color:var(--wine); text-transform:none;">[Aceites NSN]</span><br><span style="font-size:0.7rem; font-weight:normal; text-transform:none;">(Control Accionario)</span></th>
-              <th>Banco INVEX, S.A.<br><span style="font-size:0.75rem; font-weight:800; color:var(--wine); text-transform:none;">[Integradora RVS]</span><br><span style="font-size:0.7rem; font-weight:normal; text-transform:none;">(Propiedad Fiduciaria Acciones)</span></th>
+              <th>BBVA México, S.A.<br><span style="font-size:0.75rem; font-weight:800; color:var(--wine); text-transform:none;">[Grupo Francomexicano Roux]</span><br><span style="font-size:0.7rem; font-weight:normal; text-transform:none;">(Control Accionario)</span></th>
+              <th>Banco INVEX, S.A.<br><span style="font-size:0.75rem; font-weight:800; color:var(--wine); text-transform:none;">[Grupo Francomexicano Roux]</span><br><span style="font-size:0.7rem; font-weight:normal; text-transform:none;">(Propiedad Fiduciaria Acciones)</span></th>
               <th>Banco Regional, S.A. / Banregio<br><span style="font-size:0.75rem; font-weight:800; color:var(--wine); text-transform:none;">[Grupo Francomexicano Roux]</span><br><span style="font-size:0.7rem; font-weight:normal; text-transform:none;">(Patrimonial y Control Accionario)</span></th>
             </tr>
           </thead>
           <tbody>
             <tr>
               <td class="concept-col">Sociedad Asignada</td>
-              <td><strong style="color:var(--wine);">Aceites NSN</strong></td>
-              <td><strong style="color:var(--wine);">Integradora RVS, S.A. de C.V.</strong></td>
+              <td><strong style="color:var(--wine);">Grupo Francomexicano Roux</strong></td>
+              <td><strong style="color:var(--wine);">Grupo Francomexicano Roux</strong></td>
               <td><strong style="color:var(--wine);">Grupo Francomexicano Roux</strong></td>
             </tr>
             <tr>
@@ -1400,15 +1439,146 @@
         </table>
       </div>
 
+    </section>
+
+    <!-- SECCIÓN 3: COMPARATIVA DE COSTOS Y COTIZACIÓN SELECCIONADA -->
+    <section id="seccion-03" class="card-presentation">
+      <span class="card-index">SECCIÓN 3</span>
+      <div class="section-title-wrap">
+        <h2 class="section-title">3. Comparativa de Costos</h2>
+        <p class="section-subtitle">
+          Proyección homologada a <strong>3 años de vigencia del fideicomiso</strong>, con los mismos actos para las tres cotizaciones de Grupo Francomexicano Roux. Montos antes de IVA.
+        </p>
+      </div>
+
+      <div class="sel-card">
+        <div class="sel-label">Cotización seleccionada</div>
+        <div class="sel-name">BBVA México, S.A.</div>
+        <p class="sel-text">Grupo Francomexicano Roux contratará el fideicomiso de control accionario con pago de dividendos con <strong>BBVA México</strong>. En las cifras cotizadas, BBVA tiene:</p>
+        <ul class="sel-list">
+          <li><strong>La aceptación más baja:</strong> $40 MIL, contra $50 MIL de INVEX y Banregio.</li>
+          <li><strong>El menor desembolso inicial:</strong> $140 MIL el primer año (aceptación y primera anualidad), contra $150 MIL de Banregio y $200 MIL de INVEX.</li>
+          <li><strong>La anualidad más baja, empatada con Banregio:</strong> $100 MIL al año, $50 MIL menos que INVEX.</li>
+          <li><strong>Sin recargos por litigio ni por subcuentas externas</strong> en su propuesta, que Banregio sí prevé.</li>
+        </ul>
+        <p class="sel-text sel-note">En la proyección a 3 años, BBVA ($355 MIL) y Banregio ($353.5 MIL) quedan prácticamente empatados: la diferencia es de $1.5 MIL, que viene del cargo de BBVA por otorgamiento de poderes.</p>
+      </div>
+
+      <div class="fin-banner">
+        <div class="fin-metric fin-metric-sel">
+          <div class="fin-metric-label">BBVA · seleccionada</div>
+          <div class="fin-metric-amount">$355,000.00</div>
+          <div class="fin-metric-sub">Costo a 3 años · más IVA</div>
+        </div>
+        <div class="fin-metric">
+          <div class="fin-metric-label">Menor desembolso inicial</div>
+          <div class="fin-metric-amount">$140,000.00</div>
+          <div class="fin-metric-sub">BBVA · año 1 · más IVA</div>
+        </div>
+        <div class="fin-metric">
+          <div class="fin-metric-label">Ahorro frente a INVEX</div>
+          <div class="fin-metric-amount">$147,500.00</div>
+          <div class="fin-metric-sub">INVEX: $502,500.00 a 3 años</div>
+        </div>
+        <div class="fin-metric">
+          <div class="fin-metric-label">Diferencia con Banregio</div>
+          <div class="fin-metric-amount">+$1,500.00</div>
+          <div class="fin-metric-sub">Banregio: $353,500.00 a 3 años</div>
+        </div>
+      </div>
+
+      <div class="cmp-legend"><span><b class="best">Verde:</b> monto más bajo del rubro</span><span><b class="warn">Naranja:</b> monto más alto del rubro</span><span><b class="sel">Columna azul:</b> cotización seleccionada</span></div>
+      <div class="table-responsive">
+        <table class="technical-table cmp-table">
+          <thead>
+            <tr>
+              <th class="concept-col">Concepto</th>
+              <th class="col-sel">BBVA México<br><span class="th-sel">✓ Seleccionada</span></th>
+              <th>Banco INVEX</th>
+              <th>Banregio</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="concept-col">Aceptación / estructuración</td>
+              <td class="col-sel cell-best">$40,000.00</td>
+              <td class="cell-warn">$50,000.00</td>
+              <td class="cell-warn">$50,000.00</td>
+            </tr>
+            <tr>
+              <td class="concept-col">Administración anual</td>
+              <td class="col-sel cell-best">$100,000.00</td>
+              <td class="cell-warn">$150,000.00</td>
+              <td class="cell-best">$100,000.00</td>
+            </tr>
+            <tr>
+              <td class="concept-col">Modificaciones al contrato</td>
+              <td class="col-sel cell-warn">$25,000.00 (mínimo)*</td>
+              <td class="cell-best">$5,000.00</td>
+              <td>$20,000.00</td>
+            </tr>
+            <tr>
+              <td class="concept-col">Otorgamiento de poderes</td>
+              <td class="col-sel cell-warn">$15,000.00 (firma o comparecencia a otros actos)</td>
+              <td class="cell-best">$2,500.00 (por instrumento)</td>
+              <td>$3,500.00</td>
+            </tr>
+            <tr>
+              <td class="concept-col">Otros contratos o convenios</td>
+              <td class="col-sel cell-warn">$15,000.00 por evento</td>
+              <td class="cell-best">$2,500.00 por acto adicional</td>
+              <td>$10,000.00</td>
+            </tr>
+            <tr>
+              <td class="concept-col">Transmisión o reversión</td>
+              <td class="col-sel">No se especifica</td>
+              <td>$3,500.00 por unidad privativa</td>
+              <td>No se especifica</td>
+            </tr>
+            <tr>
+              <td class="concept-col">Subcuentas fuera del banco</td>
+              <td class="col-sel">No se especifica (requiere cuenta de cheques en BBVA)</td>
+              <td>No se especifica</td>
+              <td class="cell-warn">$5,000.00 por apertura + $24,000.00 anuales c/u</td>
+            </tr>
+            <tr>
+              <td class="concept-col">Si el fiduciario es demandado</td>
+              <td class="col-sel">No lo prevé la propuesta</td>
+              <td>No lo prevé la propuesta</td>
+              <td class="cell-warn">+50% en administración y subcuentas</td>
+            </tr>
+            <tr>
+              <td class="concept-col">Actualización de honorarios</td>
+              <td class="col-sel">INPC, cada enero</td>
+              <td>Variación de la UDI</td>
+              <td>INPC (INEGI)</td>
+            </tr>
+            <tr class="row-total">
+              <td class="concept-col">Desembolso inicial (año 1)</td>
+              <td class="col-sel cell-best">$140,000.00 + IVA</td>
+              <td class="cell-warn">$200,000.00 + IVA</td>
+              <td>$150,000.00 + IVA</td>
+            </tr>
+            <tr class="row-total">
+              <td class="concept-col">Costo proyectado a 3 años**</td>
+              <td class="col-sel">$355,000.00 + IVA</td>
+              <td class="cell-warn">$502,500.00 + IVA</td>
+              <td class="cell-best">$353,500.00 + IVA</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="cmp-foot">*La cotización de BBVA indica $25,000.00 en número y “veintiséis mil pesos” en letra. **El costo a 3 años suma la aceptación, 3 anualidades de administración y un otorgamiento de poderes. Para BBVA se usó su cargo por firma o comparecencia a otros actos ($15,000.00) y para INVEX su cargo por instrumento ($2,500.00). No incluye modificaciones, transmisiones, comisiones bancarias, IVA ni actualizaciones por INPC o UDI. El desembolso inicial considera la aceptación y la primera anualidad.</p>
+
       <!-- DIAGRAMA RADIAL COMPARATIVO DE ESTRUCTURA DE COSTOS -->
       <div id="diagrama-radial" class="radial-chart-container">
         <div id="radar-compuesto">
           <h3 class="radial-chart-title">Diagrama Radial Comparativo de Costos por Rubro</h3>
           <p class="rc-sub">Superposición de las tres cotizaciones · montos en MXN antes de IVA (1,000 = 1 MIL)</p>
           <div class="rc-legend" role="group" aria-label="Resaltar una cotización">
-          <button type="button" class="legend-btn" data-b="bbva" aria-pressed="false"><span class="legend-swatch" style="background-color:#1A9FD9;"></span>BBVA (Aceites NSN) · $355 MIL</button>
-          <button type="button" class="legend-btn" data-b="invex" aria-pressed="false"><span class="legend-swatch" style="background-color:#C4502A;"></span>Invex (Integradora RVS) · $502.5 MIL</button>
-          <button type="button" class="legend-btn" data-b="banregio" aria-pressed="false"><span class="legend-swatch" style="background-color:#F08A24;"></span>Banregio (Grupo Roux) · $353.5 MIL</button>
+          <button type="button" class="legend-btn" data-b="bbva" aria-pressed="false"><span class="legend-swatch" style="background-color:#1A9FD9;"></span>BBVA (seleccionada) · $355 MIL</button>
+          <button type="button" class="legend-btn" data-b="invex" aria-pressed="false"><span class="legend-swatch" style="background-color:#C4502A;"></span>Invex · $502.5 MIL</button>
+          <button type="button" class="legend-btn" data-b="banregio" aria-pressed="false"><span class="legend-swatch" style="background-color:#F08A24;"></span>Banregio · $353.5 MIL</button>
           </div>
           <p class="rc-hint">Toque o pase el cursor sobre el nombre de un banco para resaltar sus montos.</p>
           <div class="rc-svg chart-desk">
@@ -1508,8 +1678,19 @@
 <li><div class="rubro-head"><span class="rubro-n">5</span><span class="rubro-name">Costo total a 3 años</span></div><div class="rubro-chips"><span class="rubro-chip" data-b="bbva" style="--c:#0F7FB3"><i style="background:#1A9FD9"></i>BBVA <b>$355 MIL</b></span><span class="rubro-chip" data-b="invex" style="--c:#A03D1D"><i style="background:#C4502A"></i>Invex <b>$502.5 MIL</b></span><span class="rubro-chip" data-b="banregio" style="--c:#C96C10"><i style="background:#F08A24"></i>Banregio <b>$353.5 MIL</b></span></div></li>
 </ol>
           <p class="rc-note">Cada rubro se mide contra la cotización más cara en ese rubro: el borde es el monto más alto. Entre más cerca del centro, más barata. Las líneas punteadas marcan el 25%, 50% y 75% de ese monto. BBVA va con contorno punteado, Invex con contorno continuo y Banregio con contorno discontinuo.</p>
-          <p class="rc-note"><strong>Nota de cálculo:</strong> el costo a 3 años suma la aceptación, 3 anualidades de administración y un otorgamiento de poderes, con los montos del cuadro comparativo. Para BBVA se usó su cargo por firma o comparecencia a otros actos ($15,000.00) y para Invex su cargo por instrumento ($2,500.00). No incluye modificaciones, transmisiones, comisiones bancarias, IVA ni actualizaciones por INPC o UDI.</p>
         </div>
+      </div>
+
+
+      <div class="confirm-box">
+        <div class="confirm-title">Antes de firmar con BBVA</div>
+        <ul class="confirm-list">
+          <li>Que aclare el monto de los convenios modificatorios ($25,000.00 en número y “veintiséis mil pesos” en letra).</li>
+          <li>Si el otorgamiento de poderes y la firma de otros actos ($15,000.00, el cargo más alto de las tres) se pueden negociar o agrupar en un solo acto.</li>
+          <li>Las comisiones bancarias que aplicarán (transferencias, banca en línea y tokens), que la propuesta no especifica.</li>
+          <li>Los requisitos de la cuenta de cheques en BBVA que pide como condición previa.</li>
+          <li>La vigencia de la cotización: 30 días calendario a partir de su recepción.</li>
+        </ul>
       </div>
 
       <div class="final-statement-box" style="margin-top: 24px; border-left-color: var(--wine);">
