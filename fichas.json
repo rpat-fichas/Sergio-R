@@ -2,6 +2,33 @@
   "cliente": "Sergio R",
   "fichas": [
     {
+      "carpeta": "Resumen-Costos",
+      "tema": "Resumen de costos",
+      "lugar": "Guadalajara",
+      "etiqueta": "Resumen de costos · Guadalajara",
+      "titulo": "Resumen de costos: fideicomisos y servicios legales",
+      "descripcion": "Costo del fideicomiso de control accionario con BBVA, del fideicomiso de planeación patrimonial con Banregio y de los servicios legales.",
+      "fecha": "2026-12-22",
+      "estatus": "Resumen final",
+      "palabras": [
+        "resumen",
+        "costos",
+        "honorarios",
+        "control accionario",
+        "planeación patrimonial",
+        "fideicomiso patrimonial",
+        "Grupo Francomexicano Roux",
+        "BBVA",
+        "Banregio",
+        "servicios legales",
+        "aceptación",
+        "administración anual",
+        "marcas",
+        "inmuebles",
+        "partes sociales"
+      ]
+    },
+    {
       "carpeta": "Fiso-Patrimonial",
       "tema": "Fideicomiso patrimonial",
       "lugar": "Guadalajara",
