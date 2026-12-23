@@ -5,11 +5,14 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="robots" content="noindex, nofollow">
     <title>Portal de Fichas Técnicas · Sergio R | Ramírez Palos &amp; Aréchiga Temores</title>
-    <script src="assets/acceso.js?v=20261215c" data-pagina="portada"></script>
+    <script src="assets/acceso.js?v=20261222c" data-pagina="portada"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="assets/rpat.css?v=20261215c">
+    <link rel="expect" blocking="render" href="#fin-tablero">
+    <link rel="stylesheet" href="assets/animaciones.css?v=20261222c">
+    <script src="assets/animaciones.js?v=20261222c"></script>
 </head>
 <body>
 
@@ -136,6 +139,7 @@
             var MESES = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
             var GRUPOS = ['tema', 'estatus', 'lugar'];
             var fichas = [];
+            var resultado = null; // lo último que se pidió mostrar
             var sel = { tema: [], estatus: [], lugar: [] };
             var $ = function (id) { return document.getElementById(id); };
             var lista = $('idx-lista'), cuenta = $('idx-count'), vacio = $('idx-empty'),
@@ -161,6 +165,7 @@
             }
             function item(fi) {
                 var c = el('article', 'idx-item');
+                c.setAttribute('data-carpeta', fi.carpeta);
                 var izq = el('div');
                 izq.appendChild(el('div', 'idx-tag', [fi.tema, fi.lugar].filter(Boolean).join(' · ')));
                 izq.appendChild(el('h3', 'idx-title', fi.titulo));
@@ -212,11 +217,17 @@
                     if (o === 'antigua') return (a.fecha || '').localeCompare(b.fecha || '');
                     return (b.fecha || '').localeCompare(a.fecha || '');
                 });
-                lista.innerHTML = '';
-                res.forEach(function (fi) { lista.appendChild(item(fi)); });
+                var clave = function (l) { return l.map(function (fi) { return fi.carpeta; }).join('|'); };
+                var cambia = resultado && clave(resultado) !== clave(res);
+                resultado = res;
+                var llenar = function () {
+                    lista.innerHTML = '';
+                    resultado.forEach(function (fi) { lista.appendChild(item(fi)); });
+                    vacio.style.display = resultado.length ? 'none' : 'block';
+                };
+                if (cambia && window.animarLista) window.animarLista(lista, llenar); else llenar();
                 var n = nFiltros();
                 cuenta.textContent = res.length + ' de ' + fichas.length + (fichas.length === 1 ? ' ficha' : ' fichas') + (n ? ' · ' + n + (n === 1 ? ' filtro activo' : ' filtros activos') : '');
-                vacio.style.display = res.length ? 'none' : 'block';
                 $('n-filtros').textContent = n ? String(n) : '';
                 $('n-filtros-movil').textContent = n ? String(n) : '';
             }
@@ -240,22 +251,34 @@
             q.addEventListener('input', pintar);
             orden.addEventListener('change', pintar);
 
+            /* La lista guardada en esta pestaña se pinta de inmediato (para la transición de regreso) y luego se actualiza */
+            var CLAVE_LISTA = 'rpat_Sergio-R_lista';
+            function cargar(data) {
+                fichas = ((data && data.fichas) || []).map(function (fi) {
+                    if ((!fi.tema || !fi.lugar) && fi.etiqueta) {
+                        var p = fi.etiqueta.split('·');
+                        fi.tema = fi.tema || (p[0] || '').trim();
+                        fi.lugar = fi.lugar || (p[1] || '').trim();
+                    }
+                    return fi;
+                });
+                GRUPOS.forEach(opciones);
+                pintar();
+            }
+            var guardada = null;
+            try { guardada = sessionStorage.getItem(CLAVE_LISTA); if (guardada) cargar(JSON.parse(guardada)); } catch (e) { guardada = null; }
+
             fetch('fichas.json?v=' + Date.now(), { cache: 'no-store' })
                 .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
                 .then(function (data) {
-                    fichas = ((data && data.fichas) || []).map(function (fi) {
-                        if ((!fi.tema || !fi.lugar) && fi.etiqueta) {
-                            var p = fi.etiqueta.split('·');
-                            fi.tema = fi.tema || (p[0] || '').trim();
-                            fi.lugar = fi.lugar || (p[1] || '').trim();
-                        }
-                        return fi;
-                    });
-                    GRUPOS.forEach(opciones);
-                    pintar();
+                    var texto = JSON.stringify(data);
+                    if (texto === guardada) return;
+                    cargar(data);
+                    try { sessionStorage.setItem(CLAVE_LISTA, texto); } catch (e) {}
                 })
-                .catch(function () { cuenta.textContent = 'No se pudieron cargar las fichas. Recargue la página.'; });
+                .catch(function () { if (!guardada) cuenta.textContent = 'No se pudieron cargar las fichas. Recargue la página.'; });
         })();
     </script>
+    <span id="fin-tablero" hidden></span>
 </body>
 </html>

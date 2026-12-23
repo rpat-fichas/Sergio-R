@@ -1,0 +1,57 @@
+/* =========================================================
+   Animaciones del portal y de las fichas
+   - Crossfade: cambio suave entre el tablero y cada ficha.
+   - Elemento compartido: el título de la tarjeta se convierte en el título de la ficha.
+   - Magnificación: tarjetas y barras crecen ligeramente al señalarlas.
+   - Desenfoque: el contenido se enfoca al entrar en pantalla y al desbloquear.
+   Si el equipo pide reducir el movimiento, no se anima nada.
+   ========================================================= */
+
+/* Con la sesión ya abierta, la pantalla de acceso no debe parpadear */
+.con-acceso #lock-screen { display: none; }
+
+@media (prefers-reduced-motion: no-preference) {
+    /* ---------- CROSSFADE + ELEMENTO COMPARTIDO ---------- */
+    @view-transition { navigation: auto; }
+
+    .sticky-nav { view-transition-name: cintilla; }
+    html[data-ficha] .hero-title { view-transition-name: ficha-titulo; }
+
+    ::view-transition-group(*) { animation-duration: 0.42s; animation-timing-function: cubic-bezier(0.3, 0, 0.15, 1); }
+    ::view-transition-old(root) { animation: anim-sale 0.3s ease both; }
+    ::view-transition-new(root) { animation: anim-entra 0.42s ease both; }
+    ::view-transition-old(ficha-titulo),
+    ::view-transition-new(ficha-titulo) { height: 100%; width: auto; max-width: none; }
+
+    /* Lista del tablero: al filtrar u ordenar, solo se mueven las tarjetas */
+    html.anim-lista::view-transition-old(root) { animation: none; opacity: 0; }
+    html.anim-lista::view-transition-new(root) { animation: none; }
+    html.anim-lista::view-transition-group(*) { animation-duration: 0.32s; }
+
+    @keyframes anim-sale { to { opacity: 0; filter: blur(6px); } }
+    @keyframes anim-entra { from { opacity: 0; filter: blur(6px); } }
+
+    /* ---------- DESENFOQUE ---------- */
+    .anim-espera { opacity: 0; filter: blur(8px); transform: translateY(16px); }
+    .anim-entra { animation: anim-enfoque 0.6s cubic-bezier(0.2, 0, 0.1, 1) both; }
+    @keyframes anim-enfoque { from { opacity: 0; filter: blur(8px); transform: translateY(16px); } }
+
+    #lock-screen .lock-card { transition: transform 0.45s ease, filter 0.45s ease, opacity 0.35s ease; }
+    #lock-screen.unlocked .lock-card { transform: scale(1.06); filter: blur(10px); opacity: 0; }
+
+    .bank-card.open .bank-card-body { animation: anim-abre 0.35s ease both; }
+    @keyframes anim-abre { from { opacity: 0; filter: blur(5px); } }
+
+    /* ---------- MAGNIFICACIÓN (solo con mouse) ---------- */
+    .costo, .vence-list li, .roadmap-step, .fin-metric { transition: transform 0.25s cubic-bezier(0.2, 0, 0.1, 1), box-shadow 0.25s ease; }
+    .gr-seg { transition: height 0.2s ease, margin 0.2s ease, filter 0.2s ease; height: 24px; }
+    @media (hover: hover) and (pointer: fine) {
+        .idx-item:hover { transform: scale(1.012); }
+        .quote-tile:hover { transform: scale(1.03); }
+        .costo:hover, .fin-metric:hover { transform: scale(1.04); box-shadow: 0 10px 24px rgba(0, 56, 101, 0.16); }
+        .vence-list li:hover, .roadmap-step:hover, .subcard-item:hover { transform: scale(1.015); box-shadow: 0 8px 20px rgba(0, 56, 101, 0.1); }
+        .gr-seg:hover { height: 32px; margin: -4px 0; }
+    }
+}
+
+@media print { .anim-espera { opacity: 1; filter: none; transform: none; } }

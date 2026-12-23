@@ -39,6 +39,7 @@
         }
 
         if (tieneAcceso() && irAFichaPedida()) return;
+        if (tieneAcceso()) document.documentElement.classList.add('con-acceso'); // la pantalla de acceso no parpadea al volver
 
         document.addEventListener('DOMContentLoaded', function () {
             var pantalla = document.getElementById('lock-screen');
